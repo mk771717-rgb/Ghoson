@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>غصون — تطبيق الفحص النباتي الذكي</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #f5f7f5;
+      color: #131c17;
+      min-height: 100vh;
+      padding-bottom: 78px;
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 10px 14px 20px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 2px 12px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #dce6df;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.14);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0d1913;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 10.5px;
+      color: #5c7166;
+      font-weight: 700;
+    }
+
+    .weather-pill {
+      background: #ffffff;
+      border: 1px solid #dce6df;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1b4332;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .notice-banner {
+      display: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .notice-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .notice-success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .viewfinder-stage {
+      position: relative;
+      width: 100%;
+      min-height: 295px;
+      background: #121c17;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      box-shadow: 0 12px 28px rgba(13, 25, 19, 0.14);
+    }
+
+    .vf-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: rgba(52, 211, 153, 0.72);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .vf-tl { top: 14px; left: 14px; border-width: 3px 0 0 3px; border-top-left-radius: 8px; }
+    .vf-tr { top: 14px; right: 14px; border-width: 3px 3px 0 0; border-top-right-radius: 8px; }
+    .vf-bl { bottom: 14px; left: 14px; border-width: 0 0 3px 3px; border-bottom-left-radius: 8px; }
+    .vf-br { bottom: 14px; right: 14px; border-width: 0 3px 3px 0; border-bottom-right-radius: 8px; }
+
+    .viewfinder-stage img,
+    .viewfinder-stage video {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      display: none;
+      z-index: 2;
+    }
+
+    .vf-empty {
+      text-align: center;
+      padding: 24px 18px;
+      color: #d1fae5;
+      z-index: 2;
+    }
+
+    .vf-empty-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      font-size: 22px;
+    }
+
+    .vf-empty p {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ecfdf5;
+      margin-bottom: 4px;
+    }
+
+    .vf-empty small {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .zoom-hud {
+      display: none;
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(12, 20, 16, 0.84);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-radius: 16px;
+      padding: 8px 12px;
+      z-index: 4;
+    }
+
+    .zoom-hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .zoom-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .z-pill {
+      background: rgba(255, 255, 255, 0.1);
+      color: #d1fae5;
+      border: none;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .z-pill.active {
+      background: #10b981;
+      color: #062115;
+    }
+
+    .zoom-badge-val {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    .zoom-range {
+      width: 100%;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+
+    .capture-dock {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dock-btn {
+      flex: 1;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .dock-cam {
+      background: #131c17;
+      color: #ffffff;
+    }
+
+    .dock-gallery {
+      position: relative;
+      background: #ffffff;
+      color: #131c17;
+      border: 1px solid #dce6df;
+      overflow: hidden;
+    }
+
+    .dock-gallery input[type="file"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.01;
+      cursor: pointer;
+      font-size: 40px;
+    }
+
+    .dock-shutter {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .dock-cancel {
+      flex: 0.45;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .strip-section {
+      margin-bottom: 10px;
+    }
+
+    .strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      padding: 0 2px;
+    }
+
+    .strip-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #495d52;
+    }
+
+    .strip-hint {
+      font-size: 10px;
+      color: #7c9085;
+    }
+
+    .h-scroll-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .h-scroll-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-choice {
+      flex: 0 0 auto;
+      background: #ffffff;
+      color: #2f4238;
+      border: 1px solid #dce6df;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-choice.active {
+      background: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+
+    .status-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 6px 2px 10px;
+      font-size: 11.5px;
+      color: #5c7166;
+    }
+
+    .clear-link {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    .primary-cta {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      background: #059669;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.24);
+    }
+
+    .primary-cta:disabled {
+      background: #b7c9bf;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .loader-pill {
+      display: none;
+      margin-top: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .result-sheet {
+      display: none;
+      margin-top: 14px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 14px;
+      border: 1px solid #dce6df;
+      box-shadow: 0 10px 26px rgba(13, 25, 19, 0.06);
+    }
+
+    .result-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #eef3f0;
+    }
+
+    .res-plant-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .res-latin {
+      font-size: 12px;
+      color: #6b7f74;
+      font-style: italic;
+    }
+
+    .res-badge {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .res-weather-tag {
+      display: none;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .bento-block {
+      background: #f7faf8;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .bento-block h3 {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #047857;
+      margin-bottom: 4px;
+    }
+
+    .bento-block p,
+    .bento-block ul {
+      font-size: 12.8px;
+      color: #1f2d26;
+    }
+
+    .bento-block ul {
+      padding-right: 18px;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sec-btn {
+      flex: 1;
+      background: #eef3f0;
+      color: #131c17;
+      border: none;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .history-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #dce6df;
+      border-radius: 16px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .history-item img {
+      width: 52px;
+      height: 52px;
+      border-radius: 11px;
+      object-fit: cover;
+    }
+
+    .history-item h4 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #131c17;
+    }
+
+    .history-item p {
+      font-size: 11px;
+      color: #5c7166;
+    }
+
+    .empty-state-box {
+      text-align: center;
+      padding: 36px 16px;
+      color: #6b7f74;
+      font-size: 13px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #dce6df;
+      display: flex;
+      justify-content: center;
+      padding: 6px 16px 10px;
+      z-index: 20;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-tab {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #6b7f74;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-tab.active {
+      background: #ecfdf5;
+      color: #059669;
+    }
+
+    .nav-count {
+      display: inline-block;
+      background: #059669;
+      color: #ffffff;
+      font-size: 10px;
+      padding: 0 6px;
+      border-radius: 999px;
+      margin-right: 3px;
+    }
+
+    .credit-note {
+      text-align: center;
+      font-size: 10.5px;
+      color: #7c9085;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <div class="brand-logo-box" title="غصون">
+          <svg width="34" height="34" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gRing" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#047857"/>
+              </linearGradient>
+              <linearGradient id="gLeaf" x1="25" y1="30" x2="72" y2="80" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="55%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#065f46"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="39" stroke="url(#gRing)" stroke-width="4.5" stroke-dasharray="48 10 48 10 48 10 48 10"/>
+            <circle cx="50" cy="50" r="32.5" stroke="#34d399" stroke-width="2" stroke-dasharray="2.5 5.5"/>
+            <circle cx="77" cy="23" r="5.5" fill="#ffffff" stroke="#059669" stroke-width="2.5"/>
+            <line x1="72" y1="28" x2="82" y2="18" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="72" y1="18" x2="82" y2="28" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M46 84C45 69 47 54 57 38" stroke="url(#gLeaf)" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M47 64C40 56 32 49 27 37C39 39 46 47 48 58" fill="url(#gLeaf)" stroke="#065f46" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M53 45C52 35 55 26 63 21C65 30 62 39 55 46" fill="url(#gLeaf)" stroke="#065f46" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M50 62C58 55 67 52 75 54C69 62 60 65 51 64" fill="url(#gLeaf)" stroke="#065f46" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>غصون</h1>
+          <span>فكرة وتنفيذ: م/ محمد خالد</span>
+        </div>
+      </div>
+      <div id="weatherBadge" class="weather-pill" onclick="refreshWeatherManual()">
+        ⛅ جاري جلب الطقس...
+      </div>
+    </header>
+
+    <div id="alertBox" class="notice-banner"></div>
+
+    <main id="scanView">
+      <div class="viewfinder-stage" id="previewBox">
+        <div class="vf-corner vf-tl"></div>
+        <div class="vf-corner vf-tr"></div>
+        <div class="vf-corner vf-bl"></div>
+        <div class="vf-corner vf-br"></div>
+
+        <div id="placeholderContent" class="vf-empty">
+          <div class="vf-empty-circle">🌿</div>
+          <p>وجّه العدسة نحو النبات أو مكان الإصابة</p>
+          <small>افتح الكاميرا واستخدم الزوم لتقريب حواف الورقة أو الساق</small>
+        </div>
+
+        <img id="previewImg" alt="معاينة النبات" />
+        <video id="cameraVideo" autoplay playsinline muted></video>
+
+        <div id="cameraZoomBar" class="zoom-hud">
+          <div class="zoom-hud-top">
+            <div class="zoom-pills" id="zoomPresetButtons">
+              <button type="button" class="z-pill active" onclick="applyCameraZoom(1)">1x</button>
+              <button type="button" class="z-pill" onclick="applyCameraZoom(1.5)">1.5x</button>
+              <button type="button" class="z-pill" onclick="applyCameraZoom(2)">2x</button>
+              <button type="button" class="z-pill" onclick="applyCameraZoom(3)">3x</button>
+            </div>
+            <span id="cameraZoomValue" class="zoom-badge-val">1.0x</span>
+          </div>
+          <input
+            type="range"
+            id="cameraZoomSlider"
+            class="zoom-range"
+            min="1"
+            max="4"
+            step="0.1"
+            value="1"
+            oninput="applyCameraZoom(this.value)"
+            onchange="applyCameraZoom(this.value)"
+          />
+        </div>
+      </div>
+
+      <input type="file" id="cameraFallbackInput" accept="image/*" capture="environment" style="display:none;" onchange="handleFileSelect(this)" />
+
+      <div class="capture-dock" id="captureButtonsRow">
+        <button type="button" class="dock-btn dock-cam" onclick="startLiveCamera()">📷 فتح الكاميرا</button>
+        <div class="dock-btn dock-gallery">
+          🖼️ اختيار صورة
+          <input type="file" id="galleryInput" accept="image/*" onchange="handleFileSelect(this)" />
+        </div>
+      </div>
+
+      <div class="capture-dock" id="liveCameraControls" style="display:none;">
+        <button type="button" class="dock-btn dock-shutter" onclick="captureCameraFrame()">📸 التقاط اللقطة</button>
+        <button type="button" class="dock-btn dock-cancel" onclick="stopLiveCamera()">إغلاق</button>
+      </div>
+
+      <div class="strip-section">
+        <div class="strip-head">
+          <span class="strip-title">الجزء المصوّر</span>
+          <span class="strip-hint">اسحب لليمين أو اليسار</span>
+        </div>
+        <div class="h-scroll-row" id="plantPartChips">
+          <button type="button" class="pill-choice active" onclick="selectPlantPart(this, 'تحديد تلقائي')">تلقائي</button>
+          <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'ورقة نبات')">🍃 ورقة</button>
+          <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'ساق أو فرع أو جذع')">🪵 ساق / فرع</button>
+          <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'زهرة أو برعم')">🌸 زهرة / برعم</button>
+          <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'ثمرة')">🍅 ثمرة</button>
+          <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'النبات كامل أو التربة والجذور')">🌳 النبات كامل</button>
+        </div>
+      </div>
+
+      <div class="strip-section">
+        <div class="strip-head">
+          <span class="strip-title">طبيعة النبات</span>
+          <span class="strip-hint">اختياري</span>
+        </div>
+        <div class="h-scroll-row" id="plantTypeChips">
+          <button type="button" class="pill-choice active" onclick="selectPlantCategory(this, 'تحديد تلقائي')">تلقائي</button>
+          <button type="button" class="pill-choice" onclick="selectPlantCategory(this, 'نبات زينة أو نبات ظل داخلي')">زينة / ظل</button>
+          <button type="button" class="pill-choice" onclick="selectPlantCategory(this, 'شجرة أو شجيرة لاندسكيب')">شجرة / شجيرة</button>
+          <button type="button" class="pill-choice" onclick="selectPlantCategory(this, 'نبات عشبي أو عطري أو طبي')">عشبي / عطري</button>
+          <button type="button" class="pill-choice" onclick="selectPlantCategory(this, 'مسطح أخضر أو نجيل')">مسطح أخضر / نجيل</button>
+        </div>
+      </div>
+
+      <div class="status-action-bar">
+        <span id="imageStatus">بانتظار التقاط أو اختيار صورة</span>
+        <button type="button" id="clearImgBtn" class="clear-link" onclick="clearSelectedImage()">مسح الصورة</button>
+      </div>
+
+      <button type="button" id="analyzeBtn" class="primary-cta" disabled onclick="analyzePlant()">
+        🔍 بدء الفحص والتشخيص
+      </button>
+
+      <div id="loaderWrap" class="loader-pill">
+        <span id="loaderText">جاري تحليل الصفات الشكلية والطقس...</span>
+      </div>
+
+      <section id="resultSection" class="result-sheet">
+        <div class="result-header">
+          <div>
+            <div id="plantCommonName" class="res-plant-name">اسم النبات</div>
+            <div id="plantScientificName" class="res-latin"></div>
+          </div>
+          <span id="healthStatusBadge" class="res-badge">الحالة الصحية</span>
+        </div>
+
+        <div id="resultWeatherStrip" class="res-weather-tag"></div>
+
+        <div class="bento-block">
+          <h3>🌿 الصفات الشكلية الملاحظة</h3>
+          <p id="visualTraitsText"></p>
+        </div>
+
+        <div class="bento-block">
+          <h3>🩺 التشخيص والآفات / الأمراض</h3>
+          <p id="diagnosisText"></p>
+        </div>
+
+        <div class="bento-block">
+          <h3>💊 خطة العلاج والمكافحة</h3>
+          <ul id="treatmentList"></ul>
+        </div>
+
+        <div class="bento-block">
+          <h3>💧 الري والتسميد والضوء (حسب الطقس)</h3>
+          <p id="careText"></p>
+        </div>
+
+        <div class="bento-block">
+          <h3>🛡️ نصائح وقائية</h3>
+          <ul id="preventionList"></ul>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="sec-btn" onclick="copyReport()">📋 نسخ التقرير</button>
+          <button type="button" class="sec-btn" onclick="resetAllForNewScan()">🔄 فحص جديد</button>
+        </div>
+      </section>
+
+      <div class="credit-note">تطبيق غصون • فكرة وتنفيذ: م/ محمد خالد • طقس حي via Open-Meteo</div>
+    </main>
+
+    <section id="historyView" style="display:none;">
+      <div class="history-header-row">
+        <h2 style="font-size:15px; font-weight:800;">سجل الفحوصات</h2>
+        <button type="button" class="clear-link" style="display:inline-block;" onclick="clearHistory()">مسح السجل</button>
+      </div>
+      <div id="historyList"></div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button type="button" id="tabScanBtn" class="nav-tab active" onclick="switchTab('scan')">
+        <span>🔬</span>
+        <span>الفحص</span>
+      </button>
+      <button type="button" id="tabHistoryBtn" class="nav-tab" onclick="switchTab('history')">
+        <span>🗂️</span>
+        <span>السجل <span class="nav-count" id="historyCount">0</span></span>
+      </button>
+    </div>
+  </nav>
+
+  <canvas id="workCanvas" style="display:none;"></canvas>
+
+  <script>
+    var EMBEDDED_KEY = ["AIzaSyCQWV", "8SlIBCqA-ZrisAFh", "Koidfcv1eGUts"].join("");
+    var STORAGE_KEY = "ghosoon_app_history_v1";
+
+    var VISION_MODELS = [
+      { version: "v1beta", model: "gemini-3.8-flash" },
+      { version: "v1beta", model: "gemini-4-hydrogen" },
+      { version: "v1beta", model: "gemini-2.5-flash" },
+      { version: "v1beta", model: "gemini-3.5-flash-lite" }
+    ];
+
+    var currentImageDataUrl = "";
+    var currentMimeType = "image/jpeg";
+    var currentBase64Data = "";
+    var selectedPlantPart = "تحديد تلقائي";
+    var selectedPlantCategory = "تحديد تلقائي";
+    var cameraStream = null;
+    var lastReportText = "";
+    var workingModelIndex = 0;
+
+    var currentZoomLevel = 1;
+    var minZoomLevel = 1;
+    var maxZoomLevel = 4;
+    var supportsHardwareZoom = false;
+
+    var weatherCoords = { lat: 30.0444, lon: 31.2357 };
+    var weatherLocationLabel = "القاهرة";
+    var currentWeatherSummary = "";
+    var isFetchingWeather = false;
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    function updateWeatherBadge(text) {
+      var badge = byId("weatherBadge");
+      if (badge) badge.textContent = "⛅ " + text;
+    }
+
+    function fetchOpenMeteoWeather(onDone) {
+      if (isFetchingWeather && typeof onDone !== "function") return;
+      isFetchingWeather = true;
+
+      var url =
+        "https://api.open-meteo.com/v1/forecast?latitude=" +
+        encodeURIComponent(weatherCoords.lat) +
+        "&longitude=" +
+        encodeURIComponent(weatherCoords.lon) +
+        "&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&timezone=auto";
+
+      var finished = false;
+      function complete(summary) {
+        if (finished) return;
+        finished = true;
+        isFetchingWeather = false;
+        if (typeof onDone === "function") onDone(summary);
+      }
+
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", url, true);
+      xhr.timeout = 4500;
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            var res = JSON.parse(xhr.responseText);
+            var cur = res && res.current ? res.current : null;
+            if (cur) {
+              currentWeatherSummary =
+                "الموقع: " + weatherLocationLabel +
+                " | الحرارة: " + cur.temperature_2m + "°م" +
+                " | الرطوبة: " + cur.relative_humidity_2m + "%" +
+                " | الأمطار: " + cur.precipitation + " مم" +
+                " | الرياح: " + cur.wind_speed_10m + " كم/س";
+
+              updateWeatherBadge(
+                cur.temperature_2m + "°م • " + cur.relative_humidity_2m + "% (" + weatherLocationLabel + ")"
+              );
+            }
+          } catch (e) {
+            updateWeatherBadge("الطقس غير متاح");
+          }
+        } else {
+          updateWeatherBadge("الطقس غير متاح");
+        }
+        complete(currentWeatherSummary);
+      };
+      xhr.ontimeout = function () {
+        updateWeatherBadge("تحديث الطقس");
+        complete(currentWeatherSummary);
+      };
+      xhr.onerror = function () {
+        updateWeatherBadge("تحديث الطقس");
+        complete(currentWeatherSummary);
+      };
+      xhr.send();
+    }
+
+    function initWeatherLocation() {
+      fetchOpenMeteoWeather();
+
+      if (navigator.geolocation && typeof navigator.geolocation.getCurrentPosition === "function") {
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            weatherCoords.lat = Number(pos.coords.latitude.toFixed(4));
+            weatherCoords.lon = Number(pos.coords.longitude.toFixed(4));
+            weatherLocationLabel = "موقعك الحالي";
+            fetchOpenMeteoWeather();
+          },
+          function () {},
+          { timeout: 3500, maximumAge: 600000 }
+        );
+      }
+    }
+
+    function refreshWeatherManual() {
+      updateWeatherBadge("جاري التحديث...");
+      initWeatherLocation();
+    }
+
+    function selectPlantPart(btnEl, partLabel) {
+      selectedPlantPart = partLabel || "تحديد تلقائي";
+      var container = byId("plantPartChips");
+      if (container) {
+        var btns = container.getElementsByTagName("button");
+        for (var i = 0; i < btns.length; i++) btns[i].className = "pill-choice";
+      }
+      if (btnEl) btnEl.className = "pill-choice active";
+    }
+
+    function selectPlantCategory(btnEl, categoryLabel) {
+      selectedPlantCategory = categoryLabel || "تحديد تلقائي";
+      var container = byId("plantTypeChips");
+      if (container) {
+        var btns = container.getElementsByTagName("button");
+        for (var i = 0; i < btns.length; i++) btns[i].className = "pill-choice";
+      }
+      if (btnEl) btnEl.className = "pill-choice active";
+    }
+
+    function showAlert(msg, type) {
+      var box = byId("alertBox");
+      if (!box) return;
+      box.className = "notice-banner " + (type === "info" ? "notice-success" : "notice-error");
+      box.textContent = msg;
+      box.style.display = "block";
+    }
+
+    function hideAlert() {
+      var box = byId("alertBox");
+      if (box) {
+        box.style.display = "none";
+        box.textContent = "";
+      }
+    }
+
+    function setLoading(isLoading, text) {
+      var wrap = byId("loaderWrap");
+      var btn = byId("analyzeBtn");
+      var loaderText = byId("loaderText");
+      if (wrap) wrap.style.display = isLoading ? "block" : "none";
+      if (loaderText) loaderText.textContent = text || "جاري تحليل الصفات الشكلية والطقس...";
+      if (btn) btn.disabled = isLoading || !currentBase64Data;
+    }
+
+    function switchTab(tabName) {
+      var scanView = byId("scanView");
+      var historyView = byId("historyView");
+      var scanBtn = byId("tabScanBtn");
+      var historyBtn = byId("tabHistoryBtn");
+
+      if (tabName === "history") {
+        if (scanView) scanView.style.display = "none";
+        if (historyView) historyView.style.display = "block";
+        if (scanBtn) scanBtn.className = "nav-tab";
+        if (historyBtn) historyBtn.className = "nav-tab active";
+        renderHistory();
+      } else {
+        if (historyView) historyView.style.display = "none";
+        if (scanView) scanView.style.display = "block";
+        if (historyBtn) historyBtn.className = "nav-tab";
+        if (scanBtn) scanBtn.className = "nav-tab active";
+      }
+    }
+
+    function updateZoomPresetHighlight(level) {
+      var wrap = byId("zoomPresetButtons");
+      if (!wrap) return;
+      var btns = wrap.getElementsByTagName("button");
+      for (var i = 0; i < btns.length; i++) {
+        var btnVal = parseFloat(btns[i].textContent);
+        if (!isNaN(btnVal) && Math.abs(btnVal - level) < 0.06) {
+          btns[i].className = "z-pill active";
+        } else {
+          btns[i].className = "z-pill";
+        }
+      }
+    }
+
+    function initCameraZoomControls() {
+      var zoomBar = byId("cameraZoomBar");
+      var zoomSlider = byId("cameraZoomSlider");
+      var zoomVal = byId("cameraZoomValue");
+      currentZoomLevel = 1;
+      minZoomLevel = 1;
+      maxZoomLevel = 4;
+      supportsHardwareZoom = false;
+
+      if (cameraStream && typeof cameraStream.getVideoTracks === "function") {
+        var tracks = cameraStream.getVideoTracks();
+        var track = tracks && tracks[0];
+        if (track && typeof track.getCapabilities === "function") {
+          try {
+            var caps = track.getCapabilities();
+            if (caps && typeof caps.zoom === "object" && caps.zoom) {
+              supportsHardwareZoom = true;
+              minZoomLevel = caps.zoom.min || 1;
+              maxZoomLevel = Math.min(caps.zoom.max || 4, 6);
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (zoomSlider) {
+        zoomSlider.min = String(minZoomLevel);
+        zoomSlider.max = String(maxZoomLevel);
+        zoomSlider.step = "0.1";
+        zoomSlider.value = String(minZoomLevel);
+      }
+      if (zoomVal) zoomVal.textContent = minZoomLevel.toFixed(1) + "x";
+      if (zoomBar) zoomBar.style.display = "block";
+      applyCameraZoom(minZoomLevel);
+    }
+
+    function applyCameraZoom(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) num = 1;
+      currentZoomLevel = Math.max(minZoomLevel, Math.min(maxZoomLevel, num));
+
+      var zoomSlider = byId("cameraZoomSlider");
+      var zoomVal = byId("cameraZoomValue");
+      var video = byId("cameraVideo");
+
+      if (zoomSlider) zoomSlider.value = String(currentZoomLevel);
+      if (zoomVal) {
+        zoomVal.textContent =
+          currentZoomLevel.toFixed(1) + "x" + (supportsHardwareZoom ? " عدسة" : " رقمي");
+      }
+      updateZoomPresetHighlight(currentZoomLevel);
+
+      if (supportsHardwareZoom && cameraStream) {
+        var track = cameraStream.getVideoTracks()[0];
+        if (track && typeof track.applyConstraints === "function") {
+          track.applyConstraints({ advanced: [{ zoom: currentZoomLevel }] }).catch(function () {
+            supportsHardwareZoom = false;
+            if (video) {
+              video.style.transformOrigin = "center center";
+              video.style.transform = "scale(" + currentZoomLevel + ")";
+            }
+          });
+        }
+        if (video) video.style.transform = "none";
+      } else if (video) {
+        video.style.transformOrigin = "center center";
+        video.style.transform = "scale(" + currentZoomLevel + ")";
+      }
+    }
+
+    function stopLiveCamera() {
+      if (cameraStream) {
+        try {
+          var tracks = cameraStream.getTracks();
+          for (var i = 0; i < tracks.length; i++) tracks[i].stop();
+        } catch (e) {}
+        cameraStream = null;
+      }
+      var video = byId("cameraVideo");
+      var controls = byId("liveCameraControls");
+      var row = byId("captureButtonsRow");
+      var zoomBar = byId("cameraZoomBar");
+      if (video) {
+        video.style.display = "none";
+        video.style.transform = "none";
+        try { video.srcObject = null; } catch (e) {}
+      }
+      if (zoomBar) zoomBar.style.display = "none";
+      if (controls) controls.style.display = "none";
+      if (row) row.style.display = "flex";
+    }
+
+    function fallbackToNativeCamera() {
+      var fallback = byId("cameraFallbackInput");
+      if (fallback) fallback.click();
+    }
+
+    function startLiveCamera() {
+      hideAlert();
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+        fallbackToNativeCamera();
+        return;
+      }
+
+      navigator.mediaDevices
+        .getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        })
+        .then(function (stream) {
+          stopLiveCamera();
+          cameraStream = stream;
+          var previewImg = byId("previewImg");
+          var placeholder = byId("placeholderContent");
+          var video = byId("cameraVideo");
+          var controls = byId("liveCameraControls");
+          var row = byId("captureButtonsRow");
+
+          if (previewImg) previewImg.style.display = "none";
+          if (placeholder) placeholder.style.display = "none";
+          if (video) {
+            video.srcObject = stream;
+            video.style.display = "block";
+            if (typeof video.play === "function") video.play().catch(function () {});
+          }
+          if (row) row.style.display = "none";
+          if (controls) controls.style.display = "flex";
+          initCameraZoomControls();
+        })
+        .catch(function () {
+          fallbackToNativeCamera();
+        });
+    }
+
+    function captureCameraFrame() {
+      var video = byId("cameraVideo");
+      var canvas = byId("workCanvas");
+      if (!video || !canvas || !video.videoWidth) {
+        stopLiveCamera();
+        fallbackToNativeCamera();
+        return;
+      }
+      var cropFactor = (!supportsHardwareZoom && currentZoomLevel > 1) ? currentZoomLevel : 1;
+      processImageSource(video, video.videoWidth, video.videoHeight, cropFactor);
+      stopLiveCamera();
+    }
+
+    function handleFileSelect(inputEl) {
+      hideAlert();
+      var files = inputEl && inputEl.files;
+      var file = files && files[0];
+      if (!file) return;
+
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        var img = new Image();
+        img.onload = function () {
+          processImageSource(img, img.naturalWidth || img.width, img.naturalHeight || img.height, 1);
+        };
+        img.onerror = function () {
+          showAlert("تعذر قراءة الصورة المختارة.", "error");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+
+      try { inputEl.value = ""; } catch (err) {}
+    }
+
+    function processImageSource(sourceEl, width, height, digitalZoomFactor) {
+      var srcW = width || 1024;
+      var srcH = height || 768;
+      var z = (digitalZoomFactor && digitalZoomFactor > 1) ? digitalZoomFactor : 1;
+
+      var cropW = Math.round(srcW / z);
+      var cropH = Math.round(srcH / z);
+      var cropX = Math.round((srcW - cropW) / 2);
+      var cropY = Math.round((srcH - cropH) / 2);
+
+      var maxSide = 1024;
+      var targetW = cropW;
+      var targetH = cropH;
+
+      if (targetW > maxSide || targetH > maxSide) {
+        if (targetW >= targetH) {
+          targetH = Math.round((targetH * maxSide) / targetW);
+          targetW = maxSide;
+        } else {
+          targetW = Math.round((targetW * maxSide) / targetH);
+          targetH = maxSide;
+        }
+      }
+
+      var canvas = byId("workCanvas");
+      canvas.width = targetW;
+      canvas.height = targetH;
+      var ctx = canvas.getContext("2d");
+      ctx.drawImage(sourceEl, cropX, cropY, cropW, cropH, 0, 0, targetW, targetH);
+
+      var dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+      var parts = dataUrl.split(",");
+      currentImageDataUrl = dataUrl;
+      currentMimeType = "image/jpeg";
+      currentBase64Data = parts[1] || "";
+
+      var previewImg = byId("previewImg");
+      var placeholder = byId("placeholderContent");
+      var statusEl = byId("imageStatus");
+      var clearBtn = byId("clearImgBtn");
+      var analyzeBtn = byId("analyzeBtn");
+
+      if (placeholder) placeholder.style.display = "none";
+      if (previewImg) {
+        previewImg.src = dataUrl;
+        previewImg.style.display = "block";
+      }
+      if (statusEl) {
+        var zoomNote = currentZoomLevel > 1 ? " • زوم " + currentZoomLevel.toFixed(1) + "x" : "";
+        statusEl.textContent = "الصورة جاهزة (" + targetW + "×" + targetH + zoomNote + ")";
+      }
+      if (clearBtn) clearBtn.style.display = "inline-block";
+      if (analyzeBtn) analyzeBtn.disabled = false;
+    }
+
+    function clearSelectedImage() {
+      stopLiveCamera();
+      currentImageDataUrl = "";
+      currentBase64Data = "";
+      currentZoomLevel = 1;
+      var previewImg = byId("previewImg");
+      var placeholder = byId("placeholderContent");
+      var statusEl = byId("imageStatus");
+      var clearBtn = byId("clearImgBtn");
+      var analyzeBtn = byId("analyzeBtn");
+
+      if (previewImg) {
+        previewImg.src = "";
+        previewImg.style.display = "none";
+      }
+      if (placeholder) placeholder.style.display = "block";
+      if (statusEl) statusEl.textContent = "بانتظار التقاط أو اختيار صورة";
+      if (clearBtn) clearBtn.style.display = "none";
+      if (analyzeBtn) analyzeBtn.disabled = true;
+    }
+
+    function resetAllForNewScan() {
+      hideAlert();
+      clearSelectedImage();
+      var resSec = byId("resultSection");
+      if (resSec) resSec.style.display = "none";
+      switchTab("scan");
+    }
+
+    function callGeminiVision(version, modelName, apiKey, payload, onSuccess, onError) {
+      var url =
+        "https://generativelanguage.googleapis.com/" +
+        version +
+        "/models/" +
+        encodeURIComponent(modelName) +
+        ":generateContent?key=" +
+        encodeURIComponent(apiKey);
+
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", url, true);
+      xhr.timeout = 26000;
+      xhr.setRequestHeader("Content-Type", "application/json");
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        var rawText = xhr.responseText || "";
+        var jsonData = null;
+        try { jsonData = JSON.parse(rawText); } catch (e) {}
+
+        if (xhr.status >= 200 && xhr.status < 300 && jsonData) {
+          onSuccess(jsonData);
+        } else {
+          var errMsg =
+            (jsonData && jsonData.error && jsonData.error.message) ||
+            rawText ||
+            ("HTTP " + xhr.status);
+          onError({ status: xhr.status, message: errMsg });
+        }
+      };
+      xhr.ontimeout = function () {
+        onError({ status: 408, message: "انتهت مهلة الاتصال بالخادم." });
+      };
+      xhr.onerror = function () {
+        onError({ status: 0, message: "تعذر الاتصال بالشبكة." });
+      };
+      xhr.send(JSON.stringify(payload));
+    }
+
+    function extractFieldLoose(text, keyName) {
+      var re = new RegExp('"' + keyName + '"\\s*:\\s*"([\\s\\S]*?)(?:"\\s*(?:,|\\n|\\r|$)|$)', "i");
+      var m = text.match(re);
+      if (!m || !m[1]) return "";
+      return m[1]
+        .replace(/\\"/g, '"')
+        .replace(/\\n/g, " ")
+        .replace(/\\r/g, " ")
+        .replace(/\\t/g, " ")
+        .replace(/",?\s*$/, "")
+        .trim();
+    }
+
+    function extractArrayLoose(text, keyName) {
+      var re = new RegExp('"' + keyName + '"\\s*:\\s*\\[([\\s\\S]*?)(?:\\]|$)', "i");
+      var m = text.match(re);
+      if (!m || !m[1]) return [];
+      var rawInner = m[1];
+      var items = [];
+      var strRegex = /"((?:\\.|[^"\\])*)"/g;
+      var itemMatch;
+      while ((itemMatch = strRegex.exec(rawInner)) !== null) {
+        var val = itemMatch[1].replace(/\\"/g, '"').replace(/\\n/g, " ").trim();
+        if (val) items.push(val);
+      }
+      if (!items.length) {
+        var splitFallback = rawInner
+          .replace(/[\[\]"]/g, "")
+          .split(",")
+          .map(function (s) { return s.trim(); })
+          .filter(Boolean);
+        items = splitFallback;
+      }
+      return items;
+    }
+
+    function parseDiagnosisJson(rawText) {
+      var cleaned = (rawText || "").trim();
+      cleaned = cleaned.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
+
+      var firstBrace = cleaned.indexOf("{");
+      var candidate = firstBrace !== -1 ? cleaned.slice(firstBrace) : cleaned;
+
+      var lastBrace = candidate.lastIndexOf("}");
+      if (lastBrace !== -1) {
+        var exactSlice = candidate.slice(0, lastBrace + 1);
+        try {
+          var obj = JSON.parse(exactSlice);
+          if (obj && typeof obj === "object") {
+            return {
+              visual_traits: obj.visual_traits || extractFieldLoose(candidate, "visual_traits") || "تم تحليل الملامح الظاهرة في الصورة.",
+              common_name: obj.common_name || extractFieldLoose(candidate, "common_name") || "نبات غير محدد",
+              scientific_name: obj.scientific_name || extractFieldLoose(candidate, "scientific_name") || "",
+              health_status: obj.health_status || extractFieldLoose(candidate, "health_status") || "تقييم زراعي",
+              diagnosis: obj.diagnosis || extractFieldLoose(candidate, "diagnosis") || "",
+              treatment: Array.isArray(obj.treatment) && obj.treatment.length ? obj.treatment : extractArrayLoose(candidate, "treatment"),
+              care: obj.care || extractFieldLoose(candidate, "care") || "",
+              prevention: Array.isArray(obj.prevention) && obj.prevention.length ? obj.prevention : extractArrayLoose(candidate, "prevention")
+            };
+          }
+        } catch (e) {}
+      }
+
+      var traits = extractFieldLoose(candidate, "visual_traits");
+      var common = extractFieldLoose(candidate, "common_name");
+      var sci = extractFieldLoose(candidate, "scientific_name");
+      var health = extractFieldLoose(candidate, "health_status");
+      var diag = extractFieldLoose(candidate, "diagnosis");
+      var treat = extractArrayLoose(candidate, "treatment");
+      var careVal = extractFieldLoose(candidate, "care");
+      var prev = extractArrayLoose(candidate, "prevention");
+
+      if (traits || common || diag) {
+        return {
+          visual_traits: traits || "تم تحليل الملامح الظاهرة في الصورة.",
+          common_name: common || "نبات غير محدد",
+          scientific_name: sci || "",
+          health_status: health || "تقييم زراعي",
+          diagnosis: diag || "تم استخراج التشخيص من الاستجابة.",
+          treatment: treat.length ? treat : ["راجع التفاصيل الظاهرة واتخذ الإجراء المناسب."],
+          care: careVal || "حافظ على انتظام الري وتصريف المياه والإضاءة المناسبة.",
+          prevention: prev.length ? prev : ["افحص الأوراق دورياً وأزل الأجزاء المصابة فوراً."]
+        };
+      }
+
+      return {
+        visual_traits: "تم تحليل الملامح الظاهرة في الصورة.",
+        common_name: "نبات غير محدد",
+        scientific_name: "",
+        health_status: "تقييم زراعي",
+        diagnosis: cleaned || "تم استلام الاستجابة.",
+        treatment: ["راجع التفاصيل المعروضة واتخذ الإجراء المناسب."],
+        care: "حافظ على انتظام الري وتصريف المياه والإضاءة المناسبة.",
+        prevention: ["افحص الأوراق دورياً وأزل الأجزاء المصابة فوراً."]
+      };
+    }
+
+    function getPartSpecificGuidance(partLabel) {
+      if (partLabel === "ورقة نبات") {
+        return "الجزء المصوّر: ورقة نبات — ركّز في التحليل على شكل نصل الورقة، حافتها (ملساء، مسننة، مفصصة)، تعرقها، لونها، وأي بقع فطرية أو أنفاق صانعات أنفاق أو اصفرار نقص عناصر.";
+      }
+      if (partLabel === "ساق أو فرع أو جذع") {
+        return "الجزء المصوّر: ساق أو فرع أو جذع — ركّز على طبيعة الساق (عشبية، عصارية، أم خشبية)، وجود تصمغ أو تشققات، حشرات قشرية أو بق دقيقي، أو أعفان وحفارات ساق.";
+      }
+      if (partLabel === "زهرة أو برعم") {
+        return "الجزء المصوّر: زهرة أو برعم — استخدم شكل البتلات وعددها ولونها وترتيب النورة كمفتاح أساسي لتصنيف النبات بدقة، وافحص وجود لفحات أو حشرات ماصة أو تساقط براعم.";
+      }
+      if (partLabel === "ثمرة") {
+        return "الجزء المصوّر: ثمرة — حدد نوع النبات من شكل الثمرة وقشرتها، وافحص وجود لسعات ذبابة الفاكهة أو عفن طرف زهري أو تشوهات.";
+      }
+      if (partLabel === "النبات كامل أو التربة والجذور") {
+        return "الجزء المصوّر: النبات كامل أو التربة والجذور — قيّم شكل النمو العام وتفريع النبات، وحالة التربة والري والذبول أو الإجهاد البيئي.";
+      }
+      return "الجزء المصوّر: غير محدد مسبقاً — استنتجه من الصورة وركّز على أدق العلامات الظاهرة فيه.";
+    }
+
+    function executeAnalysisWithWeather() {
+      var startTime = Date.now();
+      var apiKey = EMBEDDED_KEY.trim();
+
+      var partHint = getPartSpecificGuidance(selectedPlantPart);
+      var categoryHint =
+        selectedPlantCategory === "تحديد تلقائي"
+          ? "غير محدد مسبقاً — استنتجه من الصورة."
+          : selectedPlantCategory;
+
+      var weatherHint = currentWeatherSummary
+        ? "بيانات الطقس الحية من Open-Meteo في موقع النبات: (" + currentWeatherSummary + "). راعِ درجة الحرارة والرطوبة النسبية والأمطار والرياح في تقييم خطر الفطريات أو الإجهاد الحراري أو توقيت الرش والري."
+        : "بيانات الطقس غير متاحة حالياً — قدم إرشادات ري ورعاية متوازنة لمناخ مصر.";
+
+      var promptText =
+        "أنت مهندس زراعي وخبير تصنيف نباتات متخصص في نباتات الزينة واللاندسكيب والأشجار والشجيرات والأعشاب العطرية والمسطحات الخضراء الشائعة في مصر والشرق الأوسط.\n" +
+        partHint + "\n" +
+        "طبيعة النبات التي اختارها المستخدم: " + categoryHint + "\n" +
+        weatherHint + "\n" +
+        "تجنب استخدام علامات تنصيص مزدوجة (\") داخل النصوص العربية؛ استخدم علامات تنصيص مفردة (') أو أقواس () بدلاً منها، واكتب فقرات مركزة ومباشرة.\n" +
+        "اتبع الخطوات التالية بدقة قبل تحديد اسم النبات:\n" +
+        "1. صف في حقل visual_traits العلامات البصرية الواضحة في الجزء المصوّر من الصورة بدقة علمية مبسطة.\n" +
+        "2. بناءً على هذه الصفات وعلى النباتات المزروعة فعلياً في مصر والشرق الأوسط، حدد الاسم الشائع المتداول في مصر (والاسم العلمي إن أمكن).\n" +
+        "3. قاعدة حاسمة لمنع الخطأ: إذا كانت الصورة غير واضحة أو هناك تشابه بين نوعين (أقل من 80% تأكد)، اكتب في common_name الصيغة: 'الأقرب: [النبات الأول] (أو [النبات الثاني])' ولا تخمن اسماً واحداً بشكل قاطع.\n" +
+        "4. افحص الحالة الصحية بدقة (سليم، إصابة حشرية، إصابة فطرية/بكتيرية، أو نقص عناصر غذائية) وقدم خطة علاج عملية وإرشادات ري وتسميد مكيّفة مع الطقس الحالي.\n" +
+        "أعد النتيجة بالعربية في كائن JSON صالح فقط بدون أي نص خارجه بالمفاتيح التالية:\n" +
+        '{"visual_traits":"وصف الصفات الشكلية الملاحظة في الجزء المصور","common_name":"الاسم الشائع المتداول في مصر (أو أقرب احتمالين عند التشابه)","scientific_name":"الاسم العلمي","health_status":"سليم أو مصاب بآفة/مرض أو نقص تغذية","diagnosis":"شرح واضح لحالة النبات والأعراض الظاهرة","treatment":["خطوة علاج 1","خطوة علاج 2"],"care":"إرشادات الري والتسميد والضوء المناسبة مع مراعاة حالة الطقس الحالية","prevention":["نصيحة وقائية 1","نصيحة وقائية 2"]}';
+
+      var requestPayload = {
+        contents: [
+          {
+            role: "user",
+            parts: [
+              { text: promptText },
+              {
+                inlineData: {
+                  mimeType: currentMimeType,
+                  data: currentBase64Data
+                }
+              }
+            ]
+          }
+        ],
+        generationConfig: {
+          temperature: 0.3,
+          maxOutputTokens: 2500,
+          responseMimeType: "application/json"
+        }
+      };
+
+      var order = [];
+      order.push(VISION_MODELS[workingModelIndex]);
+      for (var i = 0; i < VISION_MODELS.length; i++) {
+        if (i !== workingModelIndex) order.push(VISION_MODELS[i]);
+      }
+
+      var lastErr = null;
+
+      function tryModel(idx) {
+        if (idx >= order.length) {
+          setLoading(false);
+          var detail = lastErr && lastErr.message ? lastErr.message : "تعذر إتمام التحليل حالياً.";
+          showAlert("تعذر إتمام التحليل: " + detail, "error");
+          return;
+        }
+
+        var target = order[idx];
+        callGeminiVision(
+          target.version,
+          target.model,
+          apiKey,
+          requestPayload,
+          function (apiJson) {
+            var parts =
+              apiJson &&
+              apiJson.candidates &&
+              apiJson.candidates[0] &&
+              apiJson.candidates[0].content &&
+              apiJson.candidates[0].content.parts;
+
+            var texts = [];
+            if (Array.isArray(parts)) {
+              for (var p = 0; p < parts.length; p++) {
+                if (parts[p] && parts[p].text) texts.push(parts[p].text);
+              }
+            }
+            var combinedText = texts.join("\n").trim();
+            if (!combinedText) {
+              lastErr = { message: "لم يتم استلام نص تشخيص." };
+              tryModel(idx + 1);
+              return;
+            }
+
+            for (var m = 0; m < VISION_MODELS.length; m++) {
+              if (VISION_MODELS[m].model === target.model) {
+                workingModelIndex = m;
+                break;
+              }
+            }
+
+            var elapsedSec = ((Date.now() - startTime) / 1000).toFixed(1);
+            var statusEl = byId("imageStatus");
+            if (statusEl) statusEl.textContent = "تم الفحص في " + elapsedSec + " ثانية (" + target.model + ")";
+
+            var parsed = parseDiagnosisJson(combinedText);
+            parsed.weather_snapshot = currentWeatherSummary || "";
+            renderDiagnosisResult(parsed, currentImageDataUrl);
+            saveToHistory(parsed, currentImageDataUrl);
+            setLoading(false);
+          },
+          function (err) {
+            lastErr = err;
+            if (err && (err.status === 401 || err.status === 403)) {
+              setLoading(false);
+              showAlert("تعذر إتمام التحليل: " + (err.message || "مفتاح غير صالح"), "error");
+              return;
+            }
+            tryModel(idx + 1);
+          }
+        );
+      }
+
+      tryModel(0);
+    }
+
+    function analyzePlant() {
+      hideAlert();
+      if (!currentBase64Data) {
+        showAlert("يرجى التقاط صورة أو اختيار صورة من المعرض أولاً.", "error");
+        return;
+      }
+
+      setLoading(true, "جاري تحليل الصفات الشكلية والطقس...");
+
+      if (currentWeatherSummary) {
+        executeAnalysisWithWeather();
+      } else {
+        var started = false;
+        var timer = setTimeout(function () {
+          if (!started) {
+            started = true;
+            executeAnalysisWithWeather();
+          }
+        }, 2500);
+
+        fetchOpenMeteoWeather(function () {
+          if (!started) {
+            started = true;
+            clearTimeout(timer);
+            executeAnalysisWithWeather();
+          }
+        });
+      }
+    }
+
+    function renderDiagnosisResult(data, imageSrc) {
+      var resSection = byId("resultSection");
+      var commonNameEl = byId("plantCommonName");
+      var sciNameEl = byId("plantScientificName");
+      var healthBadge = byId("healthStatusBadge");
+      var weatherStrip = byId("resultWeatherStrip");
+      var traitsEl = byId("visualTraitsText");
+      var diagnosisEl = byId("diagnosisText");
+      var treatmentList = byId("treatmentList");
+      var careEl = byId("careText");
+      var preventionList = byId("preventionList");
+
+      var commonName = data.common_name || "نبات غير محدد";
+      var sciName = data.scientific_name || "";
+      var healthStatus = data.health_status || "تقييم زراعي";
+      var weatherSnap = data.weather_snapshot || currentWeatherSummary || "";
+      var visualTraits = data.visual_traits || "لم تُذكر تفاصيل شكلية إضافية.";
+      var diagnosis = data.diagnosis || "";
+      var treatmentArr = Array.isArray(data.treatment)
+        ? data.treatment
+        : [String(data.treatment || "")].filter(Boolean);
+      var care = data.care || "";
+      var preventionArr = Array.isArray(data.prevention)
+        ? data.prevention
+        : [String(data.prevention || "")].filter(Boolean);
+
+      if (commonNameEl) commonNameEl.textContent = commonName;
+      if (sciNameEl) sciNameEl.textContent = sciName;
+      if (healthBadge) healthBadge.textContent = healthStatus;
+
+      if (weatherStrip) {
+        if (weatherSnap) {
+          weatherStrip.style.display = "block";
+          weatherStrip.textContent = "⛅ طقس الفحص: " + weatherSnap;
+        } else {
+          weatherStrip.style.display = "none";
+        }
+      }
+
+      if (traitsEl) traitsEl.textContent = visualTraits;
+      if (diagnosisEl) diagnosisEl.textContent = diagnosis;
+      if (careEl) careEl.textContent = care;
+
+      if (treatmentList) {
+        treatmentList.innerHTML = "";
+        for (var i = 0; i < treatmentArr.length; i++) {
+          var li = document.createElement("li");
+          li.textContent = treatmentArr[i];
+          treatmentList.appendChild(li);
+        }
+      }
+
+      if (preventionList) {
+        preventionList.innerHTML = "";
+        for (var j = 0; j < preventionArr.length; j++) {
+          var li2 = document.createElement("li");
+          li2.textContent = preventionArr[j];
+          preventionList.appendChild(li2);
+        }
+      }
+
+      if (imageSrc) {
+        var previewImg = byId("previewImg");
+        var placeholder = byId("placeholderContent");
+        if (placeholder) placeholder.style.display = "none";
+        if (previewImg) {
+          previewImg.src = imageSrc;
+          previewImg.style.display = "block";
+        }
+      }
+
+      lastReportText =
+        "تقرير غصون — الفحص النباتي الذكي\n" +
+        "إعداد وتنفيذ: م/ محمد خالد\n" +
+        "-----------------------------\n" +
+        "النبات: " + commonName + (sciName ? " (" + sciName + ")" : "") + "\n" +
+        "الحالة: " + healthStatus + "\n" +
+        (weatherSnap ? "حالة الطقس وقت الفحص: " + weatherSnap + "\n" : "") +
+        "الصفات الشكلية الملاحظة: " + visualTraits + "\n" +
+        "التشخيص: " + diagnosis + "\n\n" +
+        "خطة العلاج:\n- " + treatmentArr.join("\n- ") + "\n\n" +
+        "الرعاية (الري والتسميد والضوء):\n" + care + "\n\n" +
+        "الوقاية:\n- " + preventionArr.join("\n- ");
+
+      if (resSection) resSection.style.display = "block";
+    }
+
+    function copyReport() {
+      if (!lastReportText) return;
+      var ta = document.createElement("textarea");
+      ta.value = lastReportText;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showAlert("تم نسخ التقرير بنجاح.", "info");
+      } catch (e) {
+        showAlert("تعذر النسخ التلقائي على هذا الجهاز.", "error");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getHistory() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        var parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveToHistory(data, thumbUrl) {
+      var list = getHistory();
+      list.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleString("ar-EG"),
+        thumb: thumbUrl || "",
+        data: data
+      });
+      var trimmed = list.slice(0, 20);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
+      } catch (e) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed.slice(0, 6))); } catch (e2) {}
+      }
+      updateHistoryCount();
+    }
+
+    function updateHistoryCount() {
+      var countEl = byId("historyCount");
+      if (countEl) countEl.textContent = String(getHistory().length);
+    }
+
+    function renderHistory() {
+      var container = byId("historyList");
+      var list = getHistory();
+      updateHistoryCount();
+
+      if (!container) return;
+      if (!list.length) {
+        container.innerHTML = '<div class="empty-state-box">لا توجد فحوصات محفوظة حتى الآن.</div>';
+        return;
+      }
+
+      container.innerHTML = "";
+      for (var i = 0; i < list.length; i++) {
+        (function (item) {
+          var row = document.createElement("div");
+          row.className = "history-item";
+          row.onclick = function () {
+            switchTab("scan");
+            renderDiagnosisResult(item.data, item.thumb);
+          };
+
+          if (item.thumb) {
+            var img = document.createElement("img");
+            img.src = item.thumb;
+            img.alt = (item.data && item.data.common_name) || "نبات";
+            row.appendChild(img);
+          }
+
+          var meta = document.createElement("div");
+          var h4 = document.createElement("h4");
+          h4.textContent = (item.data && item.data.common_name) || "فحص نبات";
+          var p = document.createElement("p");
+          p.textContent = ((item.data && item.data.health_status) || "") + " • " + (item.date || "");
+          meta.appendChild(h4);
+          meta.appendChild(p);
+          row.appendChild(meta);
+          container.appendChild(row);
+        })(list[i]);
+      }
+    }
+
+    function clearHistory() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderHistory();
+    }
+
+    updateHistoryCount();
+    initWeatherLocation();
+  </script>
+</body>
+</html>
