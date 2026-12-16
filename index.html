@@ -423,6 +423,17 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge-warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-danger {
+      background: #fee2e2;
+      color: #991b1b;
     }
 
     .res-weather-tag {
@@ -459,6 +470,81 @@
 
     .bento-block ul {
       padding-right: 18px;
+    }
+
+    .equation-box {
+      background: #101b15;
+      color: #6ee7b7;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 4px;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+    }
+
+    .equation-box-ar {
+      background: #101b15;
+      color: #a7f3d0;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 4px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .chem-panel {
+      background: #ffffff;
+      border: 1px solid #dce6df;
+      border-radius: 20px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chem-field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #2f4238;
+      margin-bottom: 5px;
+    }
+
+    .chem-input {
+      width: 100%;
+      border: 1px solid #cfe0d5;
+      background: #f8fbf9;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      color: #131c17;
+      margin-bottom: 8px;
+      outline: none;
+    }
+
+    .chem-input:focus {
+      border-color: #059669;
+      background: #ffffff;
+    }
+
+    .chem-swap-row {
+      display: flex;
+      justify-content: center;
+      margin: -2px 0 6px;
+    }
+
+    .chem-swap-btn {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .result-actions {
@@ -532,7 +618,7 @@
       border-top: 1px solid #dce6df;
       display: flex;
       justify-content: center;
-      padding: 6px 16px 10px;
+      padding: 6px 12px 10px;
       z-index: 20;
     }
 
@@ -540,7 +626,7 @@
       width: 100%;
       max-width: 540px;
       display: flex;
-      gap: 10px;
+      gap: 6px;
     }
 
     .nav-tab {
@@ -548,8 +634,8 @@
       background: transparent;
       border: none;
       border-radius: 12px;
-      padding: 6px 8px;
-      font-size: 12px;
+      padding: 6px 6px;
+      font-size: 11.5px;
       font-weight: 800;
       color: #6b7f74;
       cursor: pointer;
@@ -571,7 +657,7 @@
       font-size: 10px;
       padding: 0 6px;
       border-radius: 999px;
-      margin-right: 3px;
+      margin-right: 2px;
     }
 
     .credit-note {
@@ -622,6 +708,7 @@
 
     <div id="alertBox" class="notice-banner"></div>
 
+    <!-- تبويب الفحص النباتي -->
     <main id="scanView">
       <div class="viewfinder-stage" id="previewBox">
         <div class="vf-corner vf-tl"></div>
@@ -764,6 +851,98 @@
       <div class="credit-note">تطبيق غصون • فكرة وتنفيذ: م/ محمد خالد • طقس حي via Open-Meteo</div>
     </main>
 
+    <!-- تبويب التفاعلات الكيميائية -->
+    <section id="chemView" style="display:none;">
+      <div class="strip-section">
+        <div class="strip-head">
+          <span class="strip-title">نوع الخلط</span>
+          <span class="strip-hint">اختر سيناريو الخلط</span>
+        </div>
+        <div class="h-scroll-row" id="mixTypeChips">
+          <button type="button" class="pill-choice active" onclick="selectMixType(this, 'مبيد + سماد')">مبيد + سماد</button>
+          <button type="button" class="pill-choice" onclick="selectMixType(this, 'سماد + سماد')">سماد + سماد</button>
+          <button type="button" class="pill-choice" onclick="selectMixType(this, 'مبيد حشري + مبيد فطري أو جهازي')">حشري + فطري/جهازي</button>
+          <button type="button" class="pill-choice" onclick="selectMixType(this, 'سماد عضوي + سماد كيميائي')">عضوي + كيميائي</button>
+        </div>
+      </div>
+
+      <div class="chem-panel">
+        <label class="chem-field-label" for="chemItemA">المادة الأولى (مبيد أو سماد أو مركب)</label>
+        <input id="chemItemA" class="chem-input" type="text" placeholder="مثال: نترات الكالسيوم أو ملاثيون أو كومبوست" />
+        <div class="h-scroll-row" style="margin-bottom:10px;" id="presetChipsA">
+          <button type="button" class="pill-choice" onclick="fillChemInput('A', 'نترات الكالسيوم')">نترات كالسيوم</button>
+          <button type="button" class="pill-choice" onclick="fillChemInput('A', 'مبيد فطري نحاسي')">مبيد نحاسي</button>
+          <button type="button" class="pill-choice" onclick="fillChemInput('A', 'يوريا')">يوريا</button>
+          <button type="button" class="pill-choice" onclick="fillChemInput('A', 'سماد عضوي كومبوست أو بلدي متحلل')">سماد عضوي</button>
+          <button type="button" class="pill-choice" onclick="fillChemInput('A', 'مبيد حشري جهازي إيميداكلوبريد')">حشري جهازي</button>
+        </div>
+
+        <div class="chem-swap-row">
+          <button type="button" class="chem-swap-btn" onclick="swapChemInputs()">⇅ تبديل المادتين</button>
+        </div>
+
+        <label class="chem-field-label" for="chemItemB">المادة الثانية (مبيد أو سماد أو مركب)</label>
+        <input id="chemItemB" class="chem-input" type="text" placeholder="مثال: سماد فوسفاتي أو كبريت ميكروني أو مبيد فطري" />
+        <div class="h-scroll-row" style="margin-bottom:10px;" id="presetChipsB">
+          <button type="button" class="pill-choice" onclick="fillChemInput('B', 'سماد فوسفاتي أو سلفات بوتاسيوم')">فوسفات / بوتاسيوم</button>
+          <button type="button" class="pill-choice" onclick="fillChemInput('B', 'كبريت ميكروني أو زراعي')">كبريت ميكروني</button>
+          <button type="button" class="pill-choice" onclick="fillChemInput('B', 'مبيد فطري جهازي')">مبيد فطري جهازي</button>
+          <button type="button" class="pill-choice" onclick="fillChemInput('B', 'سماد NPK معدني')">سماد NPK</button>
+          <button type="button" class="pill-choice" onclick="fillChemInput('B', 'محلول قلوي أو بوردو')">مركب قلوي</button>
+        </div>
+
+        <label class="chem-field-label" for="chemApplicationMode">طريقة الاستخدام (اختياري)</label>
+        <input id="chemApplicationMode" class="chem-input" style="margin-bottom:0;" type="text" placeholder="مثال: رش ورقي على نبات زينة، أو تسميد في شبكة الري" />
+      </div>
+
+      <button type="button" id="chemAnalyzeBtn" class="primary-cta" onclick="analyzeChemReaction()">
+        ⚗️ تحليل التفاعل الكيميائي والنتيجة
+      </button>
+
+      <div id="chemLoaderWrap" class="loader-pill">
+        <span id="chemLoaderText">جاري فحص التوافق والمعادلة الكيميائية...</span>
+      </div>
+
+      <section id="chemResultSection" class="result-sheet">
+        <div class="result-header">
+          <div>
+            <div id="chemMixTitle" class="res-plant-name">نتيجة الخلط</div>
+            <div id="chemMixSub" class="res-latin"></div>
+          </div>
+          <span id="chemCompatBadge" class="res-badge">حالة التوافق</span>
+        </div>
+
+        <div class="bento-block">
+          <h3>⚛️ المعادلة / الآلية الكيميائية</h3>
+          <div id="chemEquationCode" class="equation-box"></div>
+          <p id="chemMechanismText" style="margin-top:7px;"></p>
+        </div>
+
+        <div class="bento-block">
+          <h3>⚠️ كيف قد يضر النبات أو يفسد الخليط؟</h3>
+          <ul id="chemHarmList"></ul>
+        </div>
+
+        <div class="bento-block">
+          <h3>🌱 الفائدة أو الاستخدام الصحيح</h3>
+          <p id="chemBenefitText"></p>
+        </div>
+
+        <div class="bento-block">
+          <h3>🛡️ قواعد التطبيق والفاصل الزمني</h3>
+          <ul id="chemProtocolList"></ul>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="sec-btn" onclick="copyChemReport()">📋 نسخ التقرير الكيميائي</button>
+          <button type="button" class="sec-btn" onclick="clearChemForm()">🔄 خلط جديد</button>
+        </div>
+      </section>
+
+      <div class="credit-note">تطبيق غصون • فكرة وتنفيذ: م/ محمد خالد • مرجع إرشادي للتوافق الكيميائي</div>
+    </section>
+
+    <!-- تبويب السجل -->
     <section id="historyView" style="display:none;">
       <div class="history-header-row">
         <h2 style="font-size:15px; font-weight:800;">سجل الفحوصات</h2>
@@ -778,6 +957,10 @@
       <button type="button" id="tabScanBtn" class="nav-tab active" onclick="switchTab('scan')">
         <span>🔬</span>
         <span>الفحص</span>
+      </button>
+      <button type="button" id="tabChemBtn" class="nav-tab" onclick="switchTab('chem')">
+        <span>⚗️</span>
+        <span>التفاعلات</span>
       </button>
       <button type="button" id="tabHistoryBtn" class="nav-tab" onclick="switchTab('history')">
         <span>🗂️</span>
@@ -804,8 +987,10 @@
     var currentBase64Data = "";
     var selectedPlantPart = "تحديد تلقائي";
     var selectedPlantCategory = "تحديد تلقائي";
+    var selectedMixType = "مبيد + سماد";
     var cameraStream = null;
     var lastReportText = "";
+    var lastChemReportText = "";
     var workingModelIndex = 0;
 
     var currentZoomLevel = 1;
@@ -928,6 +1113,30 @@
       if (btnEl) btnEl.className = "pill-choice active";
     }
 
+    function selectMixType(btnEl, mixLabel) {
+      selectedMixType = mixLabel || "مبيد + سماد";
+      var container = byId("mixTypeChips");
+      if (container) {
+        var btns = container.getElementsByTagName("button");
+        for (var i = 0; i < btns.length; i++) btns[i].className = "pill-choice";
+      }
+      if (btnEl) btnEl.className = "pill-choice active";
+    }
+
+    function fillChemInput(which, val) {
+      var input = byId(which === "A" ? "chemItemA" : "chemItemB");
+      if (input) input.value = val;
+    }
+
+    function swapChemInputs() {
+      var a = byId("chemItemA");
+      var b = byId("chemItemB");
+      if (!a || !b) return;
+      var tmp = a.value;
+      a.value = b.value;
+      b.value = tmp;
+    }
+
     function showAlert(msg, type) {
       var box = byId("alertBox");
       if (!box) return;
@@ -953,22 +1162,41 @@
       if (btn) btn.disabled = isLoading || !currentBase64Data;
     }
 
+    function setChemLoading(isLoading, text) {
+      var wrap = byId("chemLoaderWrap");
+      var btn = byId("chemAnalyzeBtn");
+      var loaderText = byId("chemLoaderText");
+      if (wrap) wrap.style.display = isLoading ? "block" : "none";
+      if (loaderText) loaderText.textContent = text || "جاري فحص التوافق والمعادلة الكيميائية...";
+      if (btn) btn.disabled = isLoading;
+    }
+
     function switchTab(tabName) {
       var scanView = byId("scanView");
+      var chemView = byId("chemView");
       var historyView = byId("historyView");
       var scanBtn = byId("tabScanBtn");
+      var chemBtn = byId("tabChemBtn");
       var historyBtn = byId("tabHistoryBtn");
 
-      if (tabName === "history") {
-        if (scanView) scanView.style.display = "none";
+      if (scanView) scanView.style.display = "none";
+      if (chemView) chemView.style.display = "none";
+      if (historyView) historyView.style.display = "none";
+      if (scanBtn) scanBtn.className = "nav-tab";
+      if (chemBtn) chemBtn.className = "nav-tab";
+      if (historyBtn) historyBtn.className = "nav-tab";
+
+      if (tabName === "chem") {
+        stopLiveCamera();
+        if (chemView) chemView.style.display = "block";
+        if (chemBtn) chemBtn.className = "nav-tab active";
+      } else if (tabName === "history") {
+        stopLiveCamera();
         if (historyView) historyView.style.display = "block";
-        if (scanBtn) scanBtn.className = "nav-tab";
         if (historyBtn) historyBtn.className = "nav-tab active";
         renderHistory();
       } else {
-        if (historyView) historyView.style.display = "none";
         if (scanView) scanView.style.display = "block";
-        if (historyBtn) historyBtn.className = "nav-tab";
         if (scanBtn) scanBtn.className = "nav-tab active";
       }
     }
@@ -1239,7 +1467,7 @@
       switchTab("scan");
     }
 
-    function callGeminiVision(version, modelName, apiKey, payload, onSuccess, onError) {
+    function callGeminiApi(version, modelName, apiKey, payload, onSuccess, onError) {
       var url =
         "https://generativelanguage.googleapis.com/" +
         version +
@@ -1460,7 +1688,7 @@
         }
 
         var target = order[idx];
-        callGeminiVision(
+        callGeminiApi(
           target.version,
           target.model,
           apiKey,
@@ -1649,6 +1877,341 @@
       }
       document.body.removeChild(ta);
     }
+
+    /* ================= وحدة التفاعلات الكيميائية ================= */
+
+    function checkKnownChemRule(aRaw, bRaw) {
+      var a = (aRaw || "").toLowerCase();
+      var b = (bRaw || "").toLowerCase();
+      var pair = a + " | " + b;
+
+      var hasCalcium = a.indexOf("كالسيوم") !== -1 || b.indexOf("كالسيوم") !== -1 || pair.indexOf("calcium") !== -1;
+      var hasPhosphateOrSulfate =
+        a.indexOf("فوسفات") !== -1 || b.indexOf("فوسفات") !== -1 ||
+        a.indexOf("سلفات") !== -1 || b.indexOf("سلفات") !== -1 ||
+        a.indexOf("كبريتات") !== -1 || b.indexOf("كبريتات") !== -1;
+
+      if (hasCalcium && hasPhosphateOrSulfate) {
+        return {
+          compatibility: "غير متوافق — خطر ترسيب",
+          severity: "danger",
+          chemical_equation: "Ca2+ (aq) + SO4^2- / PO4^3- (aq)  --->  CaSO4↓ / Ca3(PO4)2↓ (راسب غير ذائب)",
+          mechanism: "أيونات الكالسيوم الموجبة تتحد مباشرة مع الفوسفات أو الكبريتات في المحلول المركز مكونة أملاحاً شحيحة الذوبان تترسب في القاع وتغلق النقاطات والفوهات.",
+          harmful_effects: [
+            "ترسيب الكالسيوم والفوسفور أو الكبريت في صورة راسب صلب لا يمتصه الجذر بكفاءة.",
+            "انسداد نقاطات وشبكات الري أو فوهات الرشاشات وتكوين قشور ملحية.",
+            "إهدار تكلفة السمادين دون وصول العناصر الكاملة للنبات."
+          ],
+          benefit_or_use: "كل عنصر منهما مفيد جداً للنبات (الكالسيوم لقوة الجدر الخلوية والثمار، والفوسفور للجذور، والكبريت لتغذية وتعديل pH)، ولكن يجب إضافتهما في خزانات أو أوقات منفصلة.",
+          application_rules: [
+            "افصل بين إضافة الكالسيوم والفوسفات أو الكبريتات بفاصل زمني كافٍ أو خزان تسميد مستقل.",
+            "تأكد من ذوبان كل سماد تماماً في الماء وتجنب التركيزات العالية في خزان واحد."
+          ]
+        };
+      }
+
+      var hasCopper = a.indexOf("نحاس") !== -1 || b.indexOf("نحاس") !== -1 || pair.indexOf("copper") !== -1;
+      var hasSulfurOrAcid =
+        a.indexOf("كبريت") !== -1 || b.indexOf("كبريت") !== -1 ||
+        a.indexOf("حامض") !== -1 || b.indexOf("حامض") !== -1 ||
+        a.indexOf("حمض") !== -1 || b.indexOf("حمض") !== -1;
+
+      if (hasCopper && hasSulfurOrAcid) {
+        return {
+          compatibility: "غير متوافق / حذر شديد",
+          severity: "danger",
+          chemical_equation: "Cu(OH)2 / Cu2+ + تغير حامضية/تفاعل  --->  أيونات نحاس حرة سامة للأنسجة",
+          mechanism: "وجود الكبريت أو المركبات الحامضية مع مركبات النحاس قد يزيد ذائبية النحاس الحر أو يغيّر استقرار المستعلق، مما يرفع احتمالية السمية النباتية.",
+          harmful_effects: [
+            "احتراق حواف الأوراق وظهور بقع بنية أو اصفرار مفاجئ خصوصاً في الجو الحار أو على الأوراق الغضة.",
+            "تلف البراعم الحديثة أو تكتل وتفصل المحلول في مرشة الرش."
+          ],
+          benefit_or_use: "النحاس فعال جداً ضد الأمراض الفطرية والبكتيرية، والكبريت فعال ضد البياض الدقيقي والحلم، لكن خلطهما المباشر غير آمن غالباً.",
+          application_rules: [
+            "اترك فاصلاً زمنياً لا يقل عن 10 إلى 14 يوماً بين الرش الكبريتي والرش النحاسي.",
+            "تجنب الرش تحت أشعة الشمس المباشرة أو درجات الحرارة المرتفعة."
+          ]
+        };
+      }
+
+      var hasAlkaline =
+        a.indexOf("قلوي") !== -1 || b.indexOf("قلوي") !== -1 ||
+        a.indexOf("بوردو") !== -1 || b.indexOf("بوردو") !== -1 ||
+        a.indexOf("جير") !== -1 || b.indexOf("جير") !== -1;
+
+      if (hasAlkaline) {
+        return {
+          compatibility: "تحذير — تفاعل مع وسط قلوي",
+          severity: "warn",
+          chemical_equation: "OH- (وسط قلوي مرتفع) + مركب حساس للـ pH  --->  تحلل سريع أو فقدان فعالية",
+          mechanism: "ارتفاع الأس الهيدروجيني (pH) يسرّع التحلل المائي لبعض المبيدات الحشرية والفطرية ويحوّل بعض العناصر الصغرى إلى صور غير ميسّرة.",
+          harmful_effects: [
+            "انخفاض ملحوظ في كفاءة المبيد أو السماد وسرعة تكسر المادة الفعالة قبل أن تؤدي دورها.",
+            "ترسيب بعض العناصر أو زيادة الإجهاد على الأوراق الحساسة."
+          ],
+          benefit_or_use: "المحاليل القلوية لها استخدامات محددة جداً، لكن دمجها مع مواد أخرى يحتاج فحص توافق الملصق الفني بدقة.",
+          application_rules: [
+            "راجع نشرة التوافق للمنتج قبل أي خلط في وعاء واحد.",
+            "أجرِ اختبار خلط بكمية صغيرة في كوب ماء وراقب وجود راسب أو سخونة أو فصل."
+          ]
+        };
+      }
+
+      return null;
+    }
+
+    function parseChemJson(rawText, itemA, itemB) {
+      var cleaned = (rawText || "").trim();
+      cleaned = cleaned.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
+
+      var firstBrace = cleaned.indexOf("{");
+      var candidate = firstBrace !== -1 ? cleaned.slice(firstBrace) : cleaned;
+      var lastBrace = candidate.lastIndexOf("}");
+
+      if (lastBrace !== -1) {
+        try {
+          var obj = JSON.parse(candidate.slice(0, lastBrace + 1));
+          if (obj && typeof obj === "object") {
+            return {
+              compatibility: obj.compatibility || extractFieldLoose(candidate, "compatibility") || "تحذير — راجع شروط الخلط",
+              severity: obj.severity || extractFieldLoose(candidate, "severity") || "warn",
+              chemical_equation: obj.chemical_equation || extractFieldLoose(candidate, "chemical_equation") || (itemA + " + " + itemB + " ---> تفاعل/خلط في الوسط المائي"),
+              mechanism: obj.mechanism || extractFieldLoose(candidate, "mechanism") || "",
+              harmful_effects: Array.isArray(obj.harmful_effects) && obj.harmful_effects.length ? obj.harmful_effects : extractArrayLoose(candidate, "harmful_effects"),
+              benefit_or_use: obj.benefit_or_use || extractFieldLoose(candidate, "benefit_or_use") || "",
+              application_rules: Array.isArray(obj.application_rules) && obj.application_rules.length ? obj.application_rules : extractArrayLoose(candidate, "application_rules")
+            };
+          }
+        } catch (e) {}
+      }
+
+      return {
+        compatibility: extractFieldLoose(candidate, "compatibility") || "تحذير — راجع شروط الخلط",
+        severity: extractFieldLoose(candidate, "severity") || "warn",
+        chemical_equation: extractFieldLoose(candidate, "chemical_equation") || (itemA + " + " + itemB + " ---> تقييم توافق الخليط"),
+        mechanism: extractFieldLoose(candidate, "mechanism") || cleaned || "",
+        harmful_effects: extractArrayLoose(candidate, "harmful_effects"),
+        benefit_or_use: extractFieldLoose(candidate, "benefit_or_use") || "",
+        application_rules: extractArrayLoose(candidate, "application_rules")
+      };
+    }
+
+    function renderChemResult(data, itemA, itemB, mixType) {
+      var sec = byId("chemResultSection");
+      var titleEl = byId("chemMixTitle");
+      var subEl = byId("chemMixSub");
+      var badgeEl = byId("chemCompatBadge");
+      var eqEl = byId("chemEquationCode");
+      var mechEl = byId("chemMechanismText");
+      var harmList = byId("chemHarmList");
+      var benEl = byId("chemBenefitText");
+      var rulesList = byId("chemProtocolList");
+
+      var compat = data.compatibility || "تحذير مشروط";
+      var sev = (data.severity || "").toLowerCase();
+      var eqText = data.chemical_equation || (itemA + " + " + itemB);
+      var mechText = data.mechanism || "";
+      var harmArr = Array.isArray(data.harmful_effects) && data.harmful_effects.length
+        ? data.harmful_effects
+        : ["قد يحدث تفاعل غير مرغوب أو تغير في الذائبية أو الكفاءة حسب التركيز والـ pH."];
+      var benText = data.benefit_or_use || "يُحدد بناءً على نوع النبات والجرعة والالتزام بتعليمات الملصق الفني.";
+      var rulesArr = Array.isArray(data.application_rules) && data.application_rules.length
+        ? data.application_rules
+        : ["التزم بجرعات الملصق الفني وتجنب الرش في أوقات الحرارة العالية."];
+
+      if (titleEl) titleEl.textContent = itemA + " × " + itemB;
+      if (subEl) subEl.textContent = "نوع الخلط: " + mixType;
+      if (badgeEl) {
+        badgeEl.textContent = compat;
+        if (sev === "danger" || compat.indexOf("غير متوافق") !== -1) {
+          badgeEl.className = "res-badge badge-danger";
+        } else if (sev === "warn" || compat.indexOf("تحذير") !== -1) {
+          badgeEl.className = "res-badge badge-warn";
+        } else {
+          badgeEl.className = "res-badge";
+        }
+      }
+
+      var hasLatinOrSymbols = /[A-Za-z0-9=+\-^()→↓↑]/.test(eqText);
+      if (eqEl) {
+        eqEl.className = hasLatinOrSymbols ? "equation-box" : "equation-box-ar";
+        eqEl.textContent = eqText;
+      }
+
+      if (mechEl) mechEl.textContent = mechText;
+
+      if (harmList) {
+        harmList.innerHTML = "";
+        for (var i = 0; i < harmArr.length; i++) {
+          var li = document.createElement("li");
+          li.textContent = harmArr[i];
+          harmList.appendChild(li);
+        }
+      }
+
+      if (benEl) benEl.textContent = benText;
+
+      if (rulesList) {
+        rulesList.innerHTML = "";
+        for (var j = 0; j < rulesArr.length; j++) {
+          var li2 = document.createElement("li");
+          li2.textContent = rulesArr[j];
+          rulesList.appendChild(li2);
+        }
+      }
+
+      lastChemReportText =
+        "تقرير غصون — التفاعلات الكيميائية والخلط\n" +
+        "إعداد وتنفيذ: م/ محمد خالد\n" +
+        "-----------------------------\n" +
+        "الخلط: " + itemA + " + " + itemB + " (" + mixType + ")\n" +
+        "التوافق: " + compat + "\n" +
+        "المعادلة / الآلية: " + eqText + "\n" +
+        (mechText ? "الشرح: " + mechText + "\n" : "") +
+        "\nالأضرار المحتملة:\n- " + harmArr.join("\n- ") + "\n\n" +
+        "الفائدة / الاستخدام الصحيح:\n" + benText + "\n\n" +
+        "قواعد التطبيق:\n- " + rulesArr.join("\n- ");
+
+      if (sec) sec.style.display = "block";
+    }
+
+    function analyzeChemReaction() {
+      hideAlert();
+      var aInput = byId("chemItemA");
+      var bInput = byId("chemItemB");
+      var modeInput = byId("chemApplicationMode");
+
+      var itemA = aInput ? aInput.value.trim() : "";
+      var itemB = bInput ? bInput.value.trim() : "";
+      var modeText = modeInput ? modeInput.value.trim() : "";
+
+      if (!itemA || !itemB) {
+        showAlert("اكتب أو اختر المادة الأولى والمادة الثانية أولاً.", "error");
+        return;
+      }
+
+      var knownRule = checkKnownChemRule(itemA, itemB);
+      if (knownRule) {
+        renderChemResult(knownRule, itemA, itemB, selectedMixType);
+        return;
+      }
+
+      setChemLoading(true, "جاري فحص التوافق والمعادلة الكيميائية...");
+
+      var weatherNote = currentWeatherSummary
+        ? "الطقس الحالي: (" + currentWeatherSummary + ") — راعِ تأثير الحرارة والرطوبة والرياح على الرش أو الامتصاص."
+        : "";
+
+      var promptText =
+        "أنت مهندس زراعي وكيميائي متخصص في كيمياء الأسمدة والمبيدات وتوافق الخلطات الزراعية وتغذية النبات في مصر والشرق الأوسط.\n" +
+        "نوع الخلط: " + selectedMixType + "\n" +
+        "المادة الأولى: " + itemA + "\n" +
+        "المادة الثانية: " + itemB + "\n" +
+        (modeText ? "طريقة / مكان الاستخدام: " + modeText + "\n" : "") +
+        weatherNote + "\n" +
+        "تجنب استخدام علامات تنصيص مزدوجة (\") داخل النصوص العربية؛ استخدم علامات تنصيص مفردة (') أو أقواس () بدلاً منها.\n" +
+        "اشرح التفاعل أو السلوك الكيميائي عند خلط المادتين، واكتب معادلة كيميائية أو معادلة تفاعل/ترسيب/تحلل واضحة ومبسطة في حقل chemical_equation، ثم وضح الأضرار المحتملة على النبات أو المحلول في harmful_effects، والفائدة أو متى يكون الخلط مقبولاً في benefit_or_use، وقواعد التطبيق والفاصل الزمني في application_rules.\n" +
+        "أعد النتيجة بالعربية في كائن JSON صالح فقط بدون أي نص خارجه بالمفاتيح التالية:\n" +
+        '{"compatibility":"متوافق أو تحذير مشروط أو غير متوافق","severity":"safe أو warn أو danger","chemical_equation":"المعادلة الكيميائية أو التفاعل المختصر","mechanism":"شرح ما يحدث كيميائياً أو فيزيائياً عند الخلط","harmful_effects":["ضرر محتمل 1","ضرر محتمل 2"],"benefit_or_use":"الفائدة أو الاستخدام الصحيح للخليط أو للمادتين","application_rules":["قاعدة أو فاصل زمني 1","قاعدة أو فاصل زمني 2"]}';
+
+      var payload = {
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: promptText }]
+          }
+        ],
+        generationConfig: {
+          temperature: 0.25,
+          maxOutputTokens: 2000,
+          responseMimeType: "application/json"
+        }
+      };
+
+      var apiKey = EMBEDDED_KEY.trim();
+      var order = [];
+      order.push(VISION_MODELS[workingModelIndex]);
+      for (var i = 0; i < VISION_MODELS.length; i++) {
+        if (i !== workingModelIndex) order.push(VISION_MODELS[i]);
+      }
+
+      var lastErr = null;
+
+      function tryChemModel(idx) {
+        if (idx >= order.length) {
+          setChemLoading(false);
+          showAlert("تعذر تحليل التفاعل حالياً: " + (lastErr && lastErr.message ? lastErr.message : "خطأ بالشبكة"), "error");
+          return;
+        }
+
+        var target = order[idx];
+        callGeminiApi(
+          target.version,
+          target.model,
+          apiKey,
+          payload,
+          function (apiJson) {
+            var parts =
+              apiJson &&
+              apiJson.candidates &&
+              apiJson.candidates[0] &&
+              apiJson.candidates[0].content &&
+              apiJson.candidates[0].content.parts;
+            var texts = [];
+            if (Array.isArray(parts)) {
+              for (var p = 0; p < parts.length; p++) {
+                if (parts[p] && parts[p].text) texts.push(parts[p].text);
+              }
+            }
+            var combinedText = texts.join("\n").trim();
+            if (!combinedText) {
+              lastErr = { message: "لم يتم استلام استجابة." };
+              tryChemModel(idx + 1);
+              return;
+            }
+
+            var parsedChem = parseChemJson(combinedText, itemA, itemB);
+            renderChemResult(parsedChem, itemA, itemB, selectedMixType);
+            setChemLoading(false);
+          },
+          function (err) {
+            lastErr = err;
+            tryChemModel(idx + 1);
+          }
+        );
+      }
+
+      tryChemModel(0);
+    }
+
+    function copyChemReport() {
+      if (!lastChemReportText) return;
+      var ta = document.createElement("textarea");
+      ta.value = lastChemReportText;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showAlert("تم نسخ التقرير الكيميائي.", "info");
+      } catch (e) {
+        showAlert("تعذر النسخ التلقائي على هذا الجهاز.", "error");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function clearChemForm() {
+      var a = byId("chemItemA");
+      var b = byId("chemItemB");
+      var m = byId("chemApplicationMode");
+      var sec = byId("chemResultSection");
+      if (a) a.value = "";
+      if (b) b.value = "";
+      if (m) m.value = "";
+      if (sec) sec.style.display = "none";
+      hideAlert();
+    }
+
+    /* ================= السجل ================= */
 
     function getHistory() {
       try {
