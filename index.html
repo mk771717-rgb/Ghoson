@@ -866,6 +866,37 @@
         </div>
       </div>
 
+      <div class="strip-section">
+        <div class="strip-head">
+          <span class="strip-title">نوع النبات أو الجزء المستهدف</span>
+          <span class="strip-hint">اختياري</span>
+        </div>
+        <div class="h-scroll-row" id="chemTargetChips">
+          <button type="button" class="pill-choice active" onclick="selectChemTarget(this, 'تحديد تلقائي')">تلقائي</button>
+          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'نجيلة / مسطح أخضر')">🌱 نجيلة</button>
+          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'شجرة')">🌳 شجرة</button>
+          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'شربس / شجيرة')">🌿 شربس / شجيرة</button>
+          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'جذع')">🪵 جذع</button>
+          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'غصن')">🍃 غصن</button>
+          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'زهرة')">🌸 زهرة</button>
+          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'ثمرة')">🍅 ثمرة</button>
+        </div>
+      </div>
+
+      <div class="strip-section">
+        <div class="strip-head">
+          <span class="strip-title">مكان الإضافة أو الرش</span>
+          <span class="strip-hint">اختياري</span>
+        </div>
+        <div class="h-scroll-row" id="chemPlacementChips">
+          <button type="button" class="pill-choice active" onclick="selectChemPlacement(this, 'تحديد تلقائي')">تلقائي</button>
+          <button type="button" class="pill-choice" onclick="selectChemPlacement(this, 'رش على الأوراق')">🍃 على الأوراق</button>
+          <button type="button" class="pill-choice" onclick="selectChemPlacement(this, 'إضافة على الجذور أو التربة')">🌱 على الجذور / التربة</button>
+          <button type="button" class="pill-choice" onclick="selectChemPlacement(this, 'حقن أو تسميد في شبكة الري')">💧 شبكة الري</button>
+          <button type="button" class="pill-choice" onclick="selectChemPlacement(this, 'تطبيق على الجذع أو الغصن')">🪵 على الجذع / الغصن</button>
+        </div>
+      </div>
+
       <div class="chem-panel">
         <label class="chem-field-label" for="chemItemA">المادة الأولى (مبيد أو سماد أو مركب)</label>
         <input id="chemItemA" class="chem-input" type="text" placeholder="مثال: نترات الكالسيوم أو ملاثيون أو كومبوست" />
@@ -891,8 +922,8 @@
           <button type="button" class="pill-choice" onclick="fillChemInput('B', 'محلول قلوي أو بوردو')">مركب قلوي</button>
         </div>
 
-        <label class="chem-field-label" for="chemApplicationMode">طريقة الاستخدام (اختياري)</label>
-        <input id="chemApplicationMode" class="chem-input" style="margin-bottom:0;" type="text" placeholder="مثال: رش ورقي على نبات زينة، أو تسميد في شبكة الري" />
+        <label class="chem-field-label" for="chemApplicationMode">ملاحظات إضافية (اختياري)</label>
+        <input id="chemApplicationMode" class="chem-input" style="margin-bottom:0;" type="text" placeholder="مثال: تركيز عالي، أو نبات حديث الزراعة، أو فيلا/حديقة" />
       </div>
 
       <button type="button" id="chemAnalyzeBtn" class="primary-cta" onclick="analyzeChemReaction()">
@@ -988,6 +1019,8 @@
     var selectedPlantPart = "تحديد تلقائي";
     var selectedPlantCategory = "تحديد تلقائي";
     var selectedMixType = "مبيد + سماد";
+    var selectedChemTarget = "تحديد تلقائي";
+    var selectedChemPlacement = "تحديد تلقائي";
     var cameraStream = null;
     var lastReportText = "";
     var lastChemReportText = "";
@@ -1116,6 +1149,26 @@
     function selectMixType(btnEl, mixLabel) {
       selectedMixType = mixLabel || "مبيد + سماد";
       var container = byId("mixTypeChips");
+      if (container) {
+        var btns = container.getElementsByTagName("button");
+        for (var i = 0; i < btns.length; i++) btns[i].className = "pill-choice";
+      }
+      if (btnEl) btnEl.className = "pill-choice active";
+    }
+
+    function selectChemTarget(btnEl, targetLabel) {
+      selectedChemTarget = targetLabel || "تحديد تلقائي";
+      var container = byId("chemTargetChips");
+      if (container) {
+        var btns = container.getElementsByTagName("button");
+        for (var i = 0; i < btns.length; i++) btns[i].className = "pill-choice";
+      }
+      if (btnEl) btnEl.className = "pill-choice active";
+    }
+
+    function selectChemPlacement(btnEl, placementLabel) {
+      selectedChemPlacement = placementLabel || "تحديد تلقائي";
+      var container = byId("chemPlacementChips");
       if (container) {
         var btns = container.getElementsByTagName("button");
         for (var i = 0; i < btns.length; i++) btns[i].className = "pill-choice";
@@ -1880,10 +1933,40 @@
 
     /* ================= وحدة التفاعلات الكيميائية ================= */
 
-    function checkKnownChemRule(aRaw, bRaw) {
+    function getTargetSpecificHarmNote(targetLabel, placementLabel) {
+      var notes = [];
+      if (targetLabel && targetLabel !== "تحديد تلقائي") {
+        if (targetLabel.indexOf("نجيلة") !== -1) {
+          notes.push("حساسية المسطح الأخضر / النجيلة عالية جداً لارتفاع التركيز الملحي أو الرش وقت الحرارة المباشرة، وقد تظهر لفحات أو اصفرار سريع على أطراف النصل.");
+        } else if (targetLabel.indexOf("زهرة") !== -1) {
+          notes.push("الأزهار والبراعم الزهرية شديدة الحساسية للمركبات الكاوية أو التغيرات المفاجئة في تركيز المحلول، وقد يؤدي ذلك لتساقط البراعم أو فشل العقد.");
+        } else if (targetLabel.indexOf("ثمرة") !== -1) {
+          notes.push("الثمار قد تتأثر بتركيزات الرش أو الترسيبات أو تغيّر الـ pH، مما يسبب بقعاً سطحية أو تأثيراً على جودة القشرة والمظهر.");
+        } else if (targetLabel.indexOf("جذع") !== -1 || targetLabel.indexOf("غصن") !== -1) {
+          notes.push("عند التعامل مع الجذع أو الغصن، يُراعى سُمك القلف أو طبيعة الأنسجة ومدى نفاذية المادة أو خطر التصمغ وتضرر الأنسجة الغضة.");
+        } else {
+          notes.push("يُراعى في " + targetLabel + " طبيعة النمو والتركيز المناسب لطريقة الإضافة.");
+        }
+      }
+
+      if (placementLabel && placementLabel !== "تحديد تلقائي") {
+        if (placementLabel.indexOf("الأوراق") !== -1) {
+          notes.push("في الرش الورقي: أي ترسيب أو تغيّر pH أو حرارة مرتفعة قد يسبب حروقاً ورقية أو بقعة على النصل.");
+        } else if (placementLabel.indexOf("الجذور") !== -1 || placementLabel.indexOf("التربة") !== -1 || placementLabel.indexOf("الري") !== -1) {
+          notes.push("في الإضافة على الجذور/التربة أو شبكة الري: الترسيب أو الأملاح العالية قد تسد النقاطات أو ترفع ملوحة منطقة الجذور وتجهدها.");
+        } else if (placementLabel.indexOf("الجذع") !== -1 || placementLabel.indexOf("الغصن") !== -1) {
+          notes.push("في التطبيق على الجذع أو الغصن: يُراعى عدم وصول تركيزات عالية للأنسجة الطرية أو البراعم المجاورة.");
+        }
+      }
+
+      return notes.join(" ");
+    }
+
+    function checkKnownChemRule(aRaw, bRaw, targetLabel, placementLabel) {
       var a = (aRaw || "").toLowerCase();
       var b = (bRaw || "").toLowerCase();
       var pair = a + " | " + b;
+      var targetNote = getTargetSpecificHarmNote(targetLabel, placementLabel);
 
       var hasCalcium = a.indexOf("كالسيوم") !== -1 || b.indexOf("كالسيوم") !== -1 || pair.indexOf("calcium") !== -1;
       var hasPhosphateOrSulfate =
@@ -1892,16 +1975,19 @@
         a.indexOf("كبريتات") !== -1 || b.indexOf("كبريتات") !== -1;
 
       if (hasCalcium && hasPhosphateOrSulfate) {
+        var harms = [
+          "ترسيب الكالسيوم والفوسفور أو الكبريت في صورة راسب صلب لا يمتصه الجذر بكفاءة.",
+          "انسداد نقاطات وشبكات الري أو فوهات الرشاشات وتكوين قشور ملحية.",
+          "إهدار تكلفة السمادين دون وصول العناصر الكاملة للنبات."
+        ];
+        if (targetNote) harms.push(targetNote);
+
         return {
           compatibility: "غير متوافق — خطر ترسيب",
           severity: "danger",
           chemical_equation: "Ca2+ (aq) + SO4^2- / PO4^3- (aq)  --->  CaSO4↓ / Ca3(PO4)2↓ (راسب غير ذائب)",
           mechanism: "أيونات الكالسيوم الموجبة تتحد مباشرة مع الفوسفات أو الكبريتات في المحلول المركز مكونة أملاحاً شحيحة الذوبان تترسب في القاع وتغلق النقاطات والفوهات.",
-          harmful_effects: [
-            "ترسيب الكالسيوم والفوسفور أو الكبريت في صورة راسب صلب لا يمتصه الجذر بكفاءة.",
-            "انسداد نقاطات وشبكات الري أو فوهات الرشاشات وتكوين قشور ملحية.",
-            "إهدار تكلفة السمادين دون وصول العناصر الكاملة للنبات."
-          ],
+          harmful_effects: harms,
           benefit_or_use: "كل عنصر منهما مفيد جداً للنبات (الكالسيوم لقوة الجدر الخلوية والثمار، والفوسفور للجذور، والكبريت لتغذية وتعديل pH)، ولكن يجب إضافتهما في خزانات أو أوقات منفصلة.",
           application_rules: [
             "افصل بين إضافة الكالسيوم والفوسفات أو الكبريتات بفاصل زمني كافٍ أو خزان تسميد مستقل.",
@@ -1917,15 +2003,18 @@
         a.indexOf("حمض") !== -1 || b.indexOf("حمض") !== -1;
 
       if (hasCopper && hasSulfurOrAcid) {
+        var harmsCu = [
+          "احتراق حواف الأوراق وظهور بقع بنية أو اصفرار مفاجئ خصوصاً في الجو الحار أو على الأوراق الغضة.",
+          "تلف البراعم الحديثة أو تكتل وتفصل المحلول في مرشة الرش."
+        ];
+        if (targetNote) harmsCu.push(targetNote);
+
         return {
           compatibility: "غير متوافق / حذر شديد",
           severity: "danger",
           chemical_equation: "Cu(OH)2 / Cu2+ + تغير حامضية/تفاعل  --->  أيونات نحاس حرة سامة للأنسجة",
           mechanism: "وجود الكبريت أو المركبات الحامضية مع مركبات النحاس قد يزيد ذائبية النحاس الحر أو يغيّر استقرار المستعلق، مما يرفع احتمالية السمية النباتية.",
-          harmful_effects: [
-            "احتراق حواف الأوراق وظهور بقع بنية أو اصفرار مفاجئ خصوصاً في الجو الحار أو على الأوراق الغضة.",
-            "تلف البراعم الحديثة أو تكتل وتفصل المحلول في مرشة الرش."
-          ],
+          harmful_effects: harmsCu,
           benefit_or_use: "النحاس فعال جداً ضد الأمراض الفطرية والبكتيرية، والكبريت فعال ضد البياض الدقيقي والحلم، لكن خلطهما المباشر غير آمن غالباً.",
           application_rules: [
             "اترك فاصلاً زمنياً لا يقل عن 10 إلى 14 يوماً بين الرش الكبريتي والرش النحاسي.",
@@ -1940,15 +2029,18 @@
         a.indexOf("جير") !== -1 || b.indexOf("جير") !== -1;
 
       if (hasAlkaline) {
+        var harmsAlk = [
+          "انخفاض ملحوظ في كفاءة المبيد أو السماد وسرعة تكسر المادة الفعالة قبل أن تؤدي دورها.",
+          "ترسيب بعض العناصر أو زيادة الإجهاد على الأوراق الحساسة."
+        ];
+        if (targetNote) harmsAlk.push(targetNote);
+
         return {
           compatibility: "تحذير — تفاعل مع وسط قلوي",
           severity: "warn",
           chemical_equation: "OH- (وسط قلوي مرتفع) + مركب حساس للـ pH  --->  تحلل سريع أو فقدان فعالية",
           mechanism: "ارتفاع الأس الهيدروجيني (pH) يسرّع التحلل المائي لبعض المبيدات الحشرية والفطرية ويحوّل بعض العناصر الصغرى إلى صور غير ميسّرة.",
-          harmful_effects: [
-            "انخفاض ملحوظ في كفاءة المبيد أو السماد وسرعة تكسر المادة الفعالة قبل أن تؤدي دورها.",
-            "ترسيب بعض العناصر أو زيادة الإجهاد على الأوراق الحساسة."
-          ],
+          harmful_effects: harmsAlk,
           benefit_or_use: "المحاليل القلوية لها استخدامات محددة جداً، لكن دمجها مع مواد أخرى يحتاج فحص توافق الملصق الفني بدقة.",
           application_rules: [
             "راجع نشرة التوافق للمنتج قبل أي خلط في وعاء واحد.",
@@ -1996,7 +2088,7 @@
       };
     }
 
-    function renderChemResult(data, itemA, itemB, mixType) {
+    function renderChemResult(data, itemA, itemB, mixType, targetLabel, placementLabel) {
       var sec = byId("chemResultSection");
       var titleEl = byId("chemMixTitle");
       var subEl = byId("chemMixSub");
@@ -2019,8 +2111,13 @@
         ? data.application_rules
         : ["التزم بجرعات الملصق الفني وتجنب الرش في أوقات الحرارة العالية."];
 
+      var extraParts = [];
+      if (targetLabel && targetLabel !== "تحديد تلقائي") extraParts.push("النوع/الجزء: " + targetLabel);
+      if (placementLabel && placementLabel !== "تحديد تلقائي") extraParts.push("المكان: " + placementLabel);
+      var extraLine = extraParts.length ? " • " + extraParts.join(" • ") : "";
+
       if (titleEl) titleEl.textContent = itemA + " × " + itemB;
-      if (subEl) subEl.textContent = "نوع الخلط: " + mixType;
+      if (subEl) subEl.textContent = "نوع الخلط: " + mixType + extraLine;
       if (badgeEl) {
         badgeEl.textContent = compat;
         if (sev === "danger" || compat.indexOf("غير متوافق") !== -1) {
@@ -2064,7 +2161,7 @@
         "تقرير غصون — التفاعلات الكيميائية والخلط\n" +
         "إعداد وتنفيذ: م/ محمد خالد\n" +
         "-----------------------------\n" +
-        "الخلط: " + itemA + " + " + itemB + " (" + mixType + ")\n" +
+        "الخلط: " + itemA + " + " + itemB + " (" + mixType + ")" + extraLine + "\n" +
         "التوافق: " + compat + "\n" +
         "المعادلة / الآلية: " + eqText + "\n" +
         (mechText ? "الشرح: " + mechText + "\n" : "") +
@@ -2090,9 +2187,9 @@
         return;
       }
 
-      var knownRule = checkKnownChemRule(itemA, itemB);
+      var knownRule = checkKnownChemRule(itemA, itemB, selectedChemTarget, selectedChemPlacement);
       if (knownRule) {
-        renderChemResult(knownRule, itemA, itemB, selectedMixType);
+        renderChemResult(knownRule, itemA, itemB, selectedMixType, selectedChemTarget, selectedChemPlacement);
         return;
       }
 
@@ -2102,15 +2199,30 @@
         ? "الطقس الحالي: (" + currentWeatherSummary + ") — راعِ تأثير الحرارة والرطوبة والرياح على الرش أو الامتصاص."
         : "";
 
+      var targetHint = (selectedChemTarget && selectedChemTarget !== "تحديد تلقائي")
+        ? "نوع النبات أو الجزء المستهدف: " + selectedChemTarget + "\n"
+        : "";
+
+      var placementHint = (selectedChemPlacement && selectedChemPlacement !== "تحديد تلقائي")
+        ? "مكان الإضافة أو الرش: " + selectedChemPlacement + "\n"
+        : "";
+
+      var contextFocusHint = (targetHint || placementHint)
+        ? "وضح بوضوح كيف يختلف التأثير أو الحساسية أو طريقة التطبيق بحسب النوع/الجزء ومكان الإضافة (على الأوراق vs على الجذور/التربة أو الري vs الجذع/الغصن).\n"
+        : "";
+
       var promptText =
         "أنت مهندس زراعي وكيميائي متخصص في كيمياء الأسمدة والمبيدات وتوافق الخلطات الزراعية وتغذية النبات في مصر والشرق الأوسط.\n" +
         "نوع الخلط: " + selectedMixType + "\n" +
+        targetHint +
+        placementHint +
+        contextFocusHint +
         "المادة الأولى: " + itemA + "\n" +
         "المادة الثانية: " + itemB + "\n" +
-        (modeText ? "طريقة / مكان الاستخدام: " + modeText + "\n" : "") +
+        (modeText ? "ملاحظات إضافية: " + modeText + "\n" : "") +
         weatherNote + "\n" +
         "تجنب استخدام علامات تنصيص مزدوجة (\") داخل النصوص العربية؛ استخدم علامات تنصيص مفردة (') أو أقواس () بدلاً منها.\n" +
-        "اشرح التفاعل أو السلوك الكيميائي عند خلط المادتين، واكتب معادلة كيميائية أو معادلة تفاعل/ترسيب/تحلل واضحة ومبسطة في حقل chemical_equation، ثم وضح الأضرار المحتملة على النبات أو المحلول في harmful_effects، والفائدة أو متى يكون الخلط مقبولاً في benefit_or_use، وقواعد التطبيق والفاصل الزمني في application_rules.\n" +
+        "اشرح التفاعل أو السلوك الكيميائي عند خلط المادتين، واكتب معادلة كيميائية أو معادلة تفاعل/ترسيب/تحلل واضحة ومبسطة في حقل chemical_equation، ثم وضح الأضرار المحتملة على النبات أو الجزء المستهدف أو المحلول في harmful_effects، والفائدة أو متى يكون الخلط مقبولاً في benefit_or_use، وقواعد التطبيق والفاصل الزمني في application_rules.\n" +
         "أعد النتيجة بالعربية في كائن JSON صالح فقط بدون أي نص خارجه بالمفاتيح التالية:\n" +
         '{"compatibility":"متوافق أو تحذير مشروط أو غير متوافق","severity":"safe أو warn أو danger","chemical_equation":"المعادلة الكيميائية أو التفاعل المختصر","mechanism":"شرح ما يحدث كيميائياً أو فيزيائياً عند الخلط","harmful_effects":["ضرر محتمل 1","ضرر محتمل 2"],"benefit_or_use":"الفائدة أو الاستخدام الصحيح للخليط أو للمادتين","application_rules":["قاعدة أو فاصل زمني 1","قاعدة أو فاصل زمني 2"]}';
 
@@ -2171,7 +2283,7 @@
             }
 
             var parsedChem = parseChemJson(combinedText, itemA, itemB);
-            renderChemResult(parsedChem, itemA, itemB, selectedMixType);
+            renderChemResult(parsedChem, itemA, itemB, selectedMixType, selectedChemTarget, selectedChemPlacement);
             setChemLoading(false);
           },
           function (err) {
