@@ -14,17 +14,17 @@
     }
 
     body {
-      background: #f5f7f5;
+      background: #f4f7f5;
       color: #131c17;
       min-height: 100vh;
-      padding-bottom: 78px;
+      padding-bottom: 82px;
       line-height: 1.5;
     }
 
     .app-shell {
       max-width: 540px;
       margin: 0 auto;
-      padding: 10px 14px 20px;
+      padding: 12px 14px 24px;
     }
 
     .top-bar {
@@ -32,19 +32,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 4px 2px 12px;
+      padding: 4px 2px 14px;
     }
 
     .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
     }
 
     .brand-logo-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
       background: #ffffff;
       border: 1px solid #dce6df;
       display: flex;
@@ -73,7 +73,7 @@
       background: #ffffff;
       border: 1px solid #dce6df;
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       font-size: 11px;
       font-weight: 700;
       color: #1b4332;
@@ -159,7 +159,8 @@
       align-items: center;
       justify-content: center;
       margin: 0 auto 10px;
-      font-size: 22px;
+      font-size: 20px;
+      font-weight: 800;
     }
 
     .vf-empty p {
@@ -279,34 +280,37 @@
       color: #991b1b;
     }
 
-    .strip-section {
-      margin-bottom: 10px;
-    }
-
     .strip-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       padding: 0 2px;
     }
 
     .strip-title {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      color: #495d52;
+      color: #1f2d26;
     }
 
     .strip-hint {
-      font-size: 10px;
-      color: #7c9085;
+      font-size: 10.5px;
+      color: #6b7f74;
+      font-weight: 700;
+    }
+
+    .wrap-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .h-scroll-row {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 3px;
       scrollbar-width: none;
     }
 
@@ -317,19 +321,52 @@
     .pill-choice {
       flex: 0 0 auto;
       background: #ffffff;
-      color: #2f4238;
-      border: 1px solid #dce6df;
+      color: #26382f;
+      border: 1px solid #d6e2da;
       border-radius: 999px;
-      padding: 6px 13px;
+      padding: 6px 12px;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .pill-choice.active {
       background: #059669;
       color: #ffffff;
       border-color: #059669;
+    }
+
+    .context-card {
+      background: #ffffff;
+      border: 1px solid #dce6df;
+      border-radius: 18px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+
+    .context-group + .context-group {
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px dashed #e3ece6;
+    }
+
+    .dropdown-select {
+      width: 100%;
+      border: 1px solid #cfe0d5;
+      background: #f8fbf9;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #131c17;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .dropdown-select:focus {
+      border-color: #059669;
+      background: #ffffff;
     }
 
     .status-action-bar {
@@ -357,12 +394,12 @@
       border: none;
       border-radius: 16px;
       padding: 14px 16px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       color: #ffffff;
       background: #059669;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.24);
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.22);
     }
 
     .primary-cta:disabled {
@@ -405,13 +442,13 @@
     }
 
     .res-plant-name {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: #065f46;
     }
 
     .res-latin {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #6b7f74;
       font-style: italic;
     }
@@ -477,7 +514,7 @@
       color: #6ee7b7;
       border-radius: 12px;
       padding: 9px 11px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       margin-top: 4px;
       direction: ltr;
@@ -500,16 +537,16 @@
     .chem-panel {
       background: #ffffff;
       border: 1px solid #dce6df;
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .chem-field-label {
       display: block;
       font-size: 11.5px;
       font-weight: 800;
-      color: #2f4238;
+      color: #26382f;
       margin-bottom: 5px;
     }
 
@@ -521,7 +558,7 @@
       padding: 9px 11px;
       font-size: 12.5px;
       color: #131c17;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       outline: none;
     }
 
@@ -533,7 +570,7 @@
     .chem-swap-row {
       display: flex;
       justify-content: center;
-      margin: -2px 0 6px;
+      margin: 2px 0 8px;
     }
 
     .chem-swap-btn {
@@ -541,7 +578,7 @@
       color: #047857;
       border: 1px solid #a7f3d0;
       border-radius: 999px;
-      padding: 3px 12px;
+      padding: 4px 13px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
@@ -650,6 +687,12 @@
       color: #059669;
     }
 
+    .nav-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
     .nav-count {
       display: inline-block;
       background: #059669;
@@ -702,7 +745,7 @@
         </div>
       </div>
       <div id="weatherBadge" class="weather-pill" onclick="refreshWeatherManual()">
-        ⛅ جاري جلب الطقس...
+        جاري جلب الطقس...
       </div>
     </header>
 
@@ -717,7 +760,7 @@
         <div class="vf-corner vf-br"></div>
 
         <div id="placeholderContent" class="vf-empty">
-          <div class="vf-empty-circle">🌿</div>
+          <div class="vf-empty-circle">CAM</div>
           <p>وجّه العدسة نحو النبات أو مكان الإصابة</p>
           <small>افتح الكاميرا واستخدم الزوم لتقريب حواف الورقة أو الساق</small>
         </div>
@@ -752,44 +795,46 @@
       <input type="file" id="cameraFallbackInput" accept="image/*" capture="environment" style="display:none;" onchange="handleFileSelect(this)" />
 
       <div class="capture-dock" id="captureButtonsRow">
-        <button type="button" class="dock-btn dock-cam" onclick="startLiveCamera()">📷 فتح الكاميرا</button>
+        <button type="button" class="dock-btn dock-cam" onclick="startLiveCamera()">فتح الكاميرا</button>
         <div class="dock-btn dock-gallery">
-          🖼️ اختيار صورة
+          اختيار صورة
           <input type="file" id="galleryInput" accept="image/*" onchange="handleFileSelect(this)" />
         </div>
       </div>
 
       <div class="capture-dock" id="liveCameraControls" style="display:none;">
-        <button type="button" class="dock-btn dock-shutter" onclick="captureCameraFrame()">📸 التقاط اللقطة</button>
+        <button type="button" class="dock-btn dock-shutter" onclick="captureCameraFrame()">التقاط اللقطة</button>
         <button type="button" class="dock-btn dock-cancel" onclick="stopLiveCamera()">إغلاق</button>
       </div>
 
-      <div class="strip-section">
-        <div class="strip-head">
-          <span class="strip-title">الجزء المصوّر</span>
-          <span class="strip-hint">اسحب لليمين أو اليسار</span>
+      <div class="context-card">
+        <div class="context-group">
+          <div class="strip-head">
+            <span class="strip-title">الجزء المصوّر</span>
+            <span class="strip-hint">اختياري</span>
+          </div>
+          <div class="wrap-pills-row" id="plantPartChips">
+            <button type="button" class="pill-choice active" onclick="selectPlantPart(this, 'تحديد تلقائي')">تلقائي</button>
+            <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'ورقة نبات')">ورقة</button>
+            <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'ساق أو فرع أو جذع')">ساق / فرع</button>
+            <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'زهرة أو برعم')">زهرة / برعم</button>
+            <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'ثمرة')">ثمرة</button>
+            <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'النبات كامل أو التربة والجذور')">النبات كامل</button>
+          </div>
         </div>
-        <div class="h-scroll-row" id="plantPartChips">
-          <button type="button" class="pill-choice active" onclick="selectPlantPart(this, 'تحديد تلقائي')">تلقائي</button>
-          <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'ورقة نبات')">🍃 ورقة</button>
-          <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'ساق أو فرع أو جذع')">🪵 ساق / فرع</button>
-          <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'زهرة أو برعم')">🌸 زهرة / برعم</button>
-          <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'ثمرة')">🍅 ثمرة</button>
-          <button type="button" class="pill-choice" onclick="selectPlantPart(this, 'النبات كامل أو التربة والجذور')">🌳 النبات كامل</button>
-        </div>
-      </div>
 
-      <div class="strip-section">
-        <div class="strip-head">
-          <span class="strip-title">طبيعة النبات</span>
-          <span class="strip-hint">اختياري</span>
-        </div>
-        <div class="h-scroll-row" id="plantTypeChips">
-          <button type="button" class="pill-choice active" onclick="selectPlantCategory(this, 'تحديد تلقائي')">تلقائي</button>
-          <button type="button" class="pill-choice" onclick="selectPlantCategory(this, 'نبات زينة أو نبات ظل داخلي')">زينة / ظل</button>
-          <button type="button" class="pill-choice" onclick="selectPlantCategory(this, 'شجرة أو شجيرة لاندسكيب')">شجرة / شجيرة</button>
-          <button type="button" class="pill-choice" onclick="selectPlantCategory(this, 'نبات عشبي أو عطري أو طبي')">عشبي / عطري</button>
-          <button type="button" class="pill-choice" onclick="selectPlantCategory(this, 'مسطح أخضر أو نجيل')">مسطح أخضر / نجيل</button>
+        <div class="context-group">
+          <div class="strip-head">
+            <span class="strip-title">طبيعة النبات</span>
+            <span class="strip-hint">اختياري</span>
+          </div>
+          <div class="wrap-pills-row" id="plantTypeChips">
+            <button type="button" class="pill-choice active" onclick="selectPlantCategory(this, 'تحديد تلقائي')">تلقائي</button>
+            <button type="button" class="pill-choice" onclick="selectPlantCategory(this, 'نبات زينة أو نبات ظل داخلي')">زينة / ظل</button>
+            <button type="button" class="pill-choice" onclick="selectPlantCategory(this, 'شجرة أو شجيرة لاندسكيب')">شجرة / شجيرة</button>
+            <button type="button" class="pill-choice" onclick="selectPlantCategory(this, 'نبات عشبي أو عطري أو طبي')">عشبي / عطري</button>
+            <button type="button" class="pill-choice" onclick="selectPlantCategory(this, 'مسطح أخضر أو نجيل')">نجيل / مسطح</button>
+          </div>
         </div>
       </div>
 
@@ -799,7 +844,7 @@
       </div>
 
       <button type="button" id="analyzeBtn" class="primary-cta" disabled onclick="analyzePlant()">
-        🔍 بدء الفحص والتشخيص
+        بدء الفحص والتشخيص
       </button>
 
       <div id="loaderWrap" class="loader-pill">
@@ -818,33 +863,33 @@
         <div id="resultWeatherStrip" class="res-weather-tag"></div>
 
         <div class="bento-block">
-          <h3>🌿 الصفات الشكلية الملاحظة</h3>
+          <h3>الصفات الشكلية الملاحظة</h3>
           <p id="visualTraitsText"></p>
         </div>
 
         <div class="bento-block">
-          <h3>🩺 التشخيص والآفات / الأمراض</h3>
+          <h3>التشخيص والآفات / الأمراض</h3>
           <p id="diagnosisText"></p>
         </div>
 
         <div class="bento-block">
-          <h3>💊 خطة العلاج والمكافحة</h3>
+          <h3>خطة العلاج والمكافحة</h3>
           <ul id="treatmentList"></ul>
         </div>
 
         <div class="bento-block">
-          <h3>💧 الري والتسميد والضوء (حسب الطقس)</h3>
+          <h3>الري والتسميد والضوء (حسب الطقس)</h3>
           <p id="careText"></p>
         </div>
 
         <div class="bento-block">
-          <h3>🛡️ نصائح وقائية</h3>
+          <h3>نصائح وقائية</h3>
           <ul id="preventionList"></ul>
         </div>
 
         <div class="result-actions">
-          <button type="button" class="sec-btn" onclick="copyReport()">📋 نسخ التقرير</button>
-          <button type="button" class="sec-btn" onclick="resetAllForNewScan()">🔄 فحص جديد</button>
+          <button type="button" class="sec-btn" onclick="copyReport()">نسخ التقرير</button>
+          <button type="button" class="sec-btn" onclick="resetAllForNewScan()">فحص جديد</button>
         </div>
       </section>
 
@@ -853,63 +898,45 @@
 
     <!-- تبويب التفاعلات الكيميائية -->
     <section id="chemView" style="display:none;">
-      <div class="strip-section">
-        <div class="strip-head">
-          <span class="strip-title">نوع الخلط</span>
-          <span class="strip-hint">اختر سيناريو الخلط</span>
+      <div class="context-card">
+        <div class="context-group">
+          <label class="chem-field-label" for="chemTargetSelect">نوع النبات أو الجزء المستهدف (اختياري)</label>
+          <select id="chemTargetSelect" class="dropdown-select" onchange="onChemTargetChange(this.value)">
+            <option value="تحديد تلقائي" selected>تلقائي (غير محدد)</option>
+            <option value="نجيلة / مسطح أخضر">نجيلة / مسطح أخضر</option>
+            <option value="شجرة">شجرة</option>
+            <option value="شربس / شجيرة">شربس / شجيرة</option>
+            <option value="جذع">جذع</option>
+            <option value="غصن">غصن</option>
+            <option value="زهرة">زهرة</option>
+            <option value="ثمرة">ثمرة</option>
+          </select>
         </div>
-        <div class="h-scroll-row" id="mixTypeChips">
-          <button type="button" class="pill-choice active" onclick="selectMixType(this, 'مبيد + سماد')">مبيد + سماد</button>
-          <button type="button" class="pill-choice" onclick="selectMixType(this, 'سماد + سماد')">سماد + سماد</button>
-          <button type="button" class="pill-choice" onclick="selectMixType(this, 'مبيد حشري + مبيد فطري أو جهازي')">حشري + فطري/جهازي</button>
-          <button type="button" class="pill-choice" onclick="selectMixType(this, 'سماد عضوي + سماد كيميائي')">عضوي + كيميائي</button>
-        </div>
-      </div>
 
-      <div class="strip-section">
-        <div class="strip-head">
-          <span class="strip-title">نوع النبات أو الجزء المستهدف</span>
-          <span class="strip-hint">اختياري</span>
-        </div>
-        <div class="h-scroll-row" id="chemTargetChips">
-          <button type="button" class="pill-choice active" onclick="selectChemTarget(this, 'تحديد تلقائي')">تلقائي</button>
-          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'نجيلة / مسطح أخضر')">🌱 نجيلة</button>
-          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'شجرة')">🌳 شجرة</button>
-          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'شربس / شجيرة')">🌿 شربس / شجيرة</button>
-          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'جذع')">🪵 جذع</button>
-          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'غصن')">🍃 غصن</button>
-          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'زهرة')">🌸 زهرة</button>
-          <button type="button" class="pill-choice" onclick="selectChemTarget(this, 'ثمرة')">🍅 ثمرة</button>
-        </div>
-      </div>
-
-      <div class="strip-section">
-        <div class="strip-head">
-          <span class="strip-title">مكان الإضافة أو الرش</span>
-          <span class="strip-hint">اختياري</span>
-        </div>
-        <div class="h-scroll-row" id="chemPlacementChips">
-          <button type="button" class="pill-choice active" onclick="selectChemPlacement(this, 'تحديد تلقائي')">تلقائي</button>
-          <button type="button" class="pill-choice" onclick="selectChemPlacement(this, 'رش على الأوراق')">🍃 على الأوراق</button>
-          <button type="button" class="pill-choice" onclick="selectChemPlacement(this, 'إضافة على الجذور أو التربة')">🌱 على الجذور / التربة</button>
-          <button type="button" class="pill-choice" onclick="selectChemPlacement(this, 'حقن أو تسميد في شبكة الري')">💧 شبكة الري</button>
-          <button type="button" class="pill-choice" onclick="selectChemPlacement(this, 'تطبيق على الجذع أو الغصن')">🪵 على الجذع / الغصن</button>
+        <div class="context-group">
+          <label class="chem-field-label" for="chemPlacementSelect">مكان الإضافة أو الرش (اختياري)</label>
+          <select id="chemPlacementSelect" class="dropdown-select" onchange="onChemPlacementChange(this.value)">
+            <option value="تحديد تلقائي" selected>تلقائي (غير محدد)</option>
+            <option value="رش على الأوراق">رش على الأوراق</option>
+            <option value="إضافة على الجذور أو التربة">إضافة على الجذور أو التربة</option>
+            <option value="حقن أو تسميد في شبكة الري">حقن أو تسميد في شبكة الري</option>
+            <option value="تطبيق على الجذع أو الغصن">تطبيق على الجذع أو الغصن</option>
+          </select>
         </div>
       </div>
 
       <div class="chem-panel">
         <label class="chem-field-label" for="chemItemA">المادة الأولى (مبيد أو سماد أو مركب)</label>
         <input id="chemItemA" class="chem-input" type="text" placeholder="مثال: نترات الكالسيوم أو ملاثيون أو كومبوست" />
-        <div class="h-scroll-row" style="margin-bottom:10px;" id="presetChipsA">
+        <div class="h-scroll-row" style="margin-bottom:8px;" id="presetChipsA">
           <button type="button" class="pill-choice" onclick="fillChemInput('A', 'نترات الكالسيوم')">نترات كالسيوم</button>
           <button type="button" class="pill-choice" onclick="fillChemInput('A', 'مبيد فطري نحاسي')">مبيد نحاسي</button>
           <button type="button" class="pill-choice" onclick="fillChemInput('A', 'يوريا')">يوريا</button>
           <button type="button" class="pill-choice" onclick="fillChemInput('A', 'سماد عضوي كومبوست أو بلدي متحلل')">سماد عضوي</button>
-          <button type="button" class="pill-choice" onclick="fillChemInput('A', 'مبيد حشري جهازي إيميداكلوبريد')">حشري جهازي</button>
         </div>
 
         <div class="chem-swap-row">
-          <button type="button" class="chem-swap-btn" onclick="swapChemInputs()">⇅ تبديل المادتين</button>
+          <button type="button" class="chem-swap-btn" onclick="swapChemInputs()">تبديل المادتين</button>
         </div>
 
         <label class="chem-field-label" for="chemItemB">المادة الثانية (مبيد أو سماد أو مركب)</label>
@@ -919,7 +946,6 @@
           <button type="button" class="pill-choice" onclick="fillChemInput('B', 'كبريت ميكروني أو زراعي')">كبريت ميكروني</button>
           <button type="button" class="pill-choice" onclick="fillChemInput('B', 'مبيد فطري جهازي')">مبيد فطري جهازي</button>
           <button type="button" class="pill-choice" onclick="fillChemInput('B', 'سماد NPK معدني')">سماد NPK</button>
-          <button type="button" class="pill-choice" onclick="fillChemInput('B', 'محلول قلوي أو بوردو')">مركب قلوي</button>
         </div>
 
         <label class="chem-field-label" for="chemApplicationMode">ملاحظات إضافية (اختياري)</label>
@@ -927,7 +953,7 @@
       </div>
 
       <button type="button" id="chemAnalyzeBtn" class="primary-cta" onclick="analyzeChemReaction()">
-        ⚗️ تحليل التفاعل الكيميائي والنتيجة
+        تحليل التفاعل الكيميائي والنتيجة
       </button>
 
       <div id="chemLoaderWrap" class="loader-pill">
@@ -944,29 +970,29 @@
         </div>
 
         <div class="bento-block">
-          <h3>⚛️ المعادلة / الآلية الكيميائية</h3>
+          <h3>المعادلة / الآلية الكيميائية</h3>
           <div id="chemEquationCode" class="equation-box"></div>
           <p id="chemMechanismText" style="margin-top:7px;"></p>
         </div>
 
         <div class="bento-block">
-          <h3>⚠️ كيف قد يضر النبات أو يفسد الخليط؟</h3>
+          <h3>كيف قد يضر النبات أو يفسد الخليط؟</h3>
           <ul id="chemHarmList"></ul>
         </div>
 
         <div class="bento-block">
-          <h3>🌱 الفائدة أو الاستخدام الصحيح</h3>
+          <h3>الفائدة أو الاستخدام الصحيح</h3>
           <p id="chemBenefitText"></p>
         </div>
 
         <div class="bento-block">
-          <h3>🛡️ قواعد التطبيق والفاصل الزمني</h3>
+          <h3>قواعد التطبيق والفاصل الزمني</h3>
           <ul id="chemProtocolList"></ul>
         </div>
 
         <div class="result-actions">
-          <button type="button" class="sec-btn" onclick="copyChemReport()">📋 نسخ التقرير الكيميائي</button>
-          <button type="button" class="sec-btn" onclick="clearChemForm()">🔄 خلط جديد</button>
+          <button type="button" class="sec-btn" onclick="copyChemReport()">نسخ التقرير الكيميائي</button>
+          <button type="button" class="sec-btn" onclick="clearChemForm()">خلط جديد</button>
         </div>
       </section>
 
@@ -986,15 +1012,15 @@
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button type="button" id="tabScanBtn" class="nav-tab active" onclick="switchTab('scan')">
-        <span>🔬</span>
+        <span class="nav-tag">SCAN</span>
         <span>الفحص</span>
       </button>
       <button type="button" id="tabChemBtn" class="nav-tab" onclick="switchTab('chem')">
-        <span>⚗️</span>
+        <span class="nav-tag">CHEM</span>
         <span>التفاعلات</span>
       </button>
       <button type="button" id="tabHistoryBtn" class="nav-tab" onclick="switchTab('history')">
-        <span>🗂️</span>
+        <span class="nav-tag">LOG</span>
         <span>السجل <span class="nav-count" id="historyCount">0</span></span>
       </button>
     </div>
@@ -1018,7 +1044,6 @@
     var currentBase64Data = "";
     var selectedPlantPart = "تحديد تلقائي";
     var selectedPlantCategory = "تحديد تلقائي";
-    var selectedMixType = "مبيد + سماد";
     var selectedChemTarget = "تحديد تلقائي";
     var selectedChemPlacement = "تحديد تلقائي";
     var cameraStream = null;
@@ -1042,7 +1067,7 @@
 
     function updateWeatherBadge(text) {
       var badge = byId("weatherBadge");
-      if (badge) badge.textContent = "⛅ " + text;
+      if (badge) badge.textContent = text;
     }
 
     function fetchOpenMeteoWeather(onDone) {
@@ -1146,34 +1171,12 @@
       if (btnEl) btnEl.className = "pill-choice active";
     }
 
-    function selectMixType(btnEl, mixLabel) {
-      selectedMixType = mixLabel || "مبيد + سماد";
-      var container = byId("mixTypeChips");
-      if (container) {
-        var btns = container.getElementsByTagName("button");
-        for (var i = 0; i < btns.length; i++) btns[i].className = "pill-choice";
-      }
-      if (btnEl) btnEl.className = "pill-choice active";
+    function onChemTargetChange(val) {
+      selectedChemTarget = val || "تحديد تلقائي";
     }
 
-    function selectChemTarget(btnEl, targetLabel) {
-      selectedChemTarget = targetLabel || "تحديد تلقائي";
-      var container = byId("chemTargetChips");
-      if (container) {
-        var btns = container.getElementsByTagName("button");
-        for (var i = 0; i < btns.length; i++) btns[i].className = "pill-choice";
-      }
-      if (btnEl) btnEl.className = "pill-choice active";
-    }
-
-    function selectChemPlacement(btnEl, placementLabel) {
-      selectedChemPlacement = placementLabel || "تحديد تلقائي";
-      var container = byId("chemPlacementChips");
-      if (container) {
-        var btns = container.getElementsByTagName("button");
-        for (var i = 0; i < btns.length; i++) btns[i].className = "pill-choice";
-      }
-      if (btnEl) btnEl.className = "pill-choice active";
+    function onChemPlacementChange(val) {
+      selectedChemPlacement = val || "تحديد تلقائي";
     }
 
     function fillChemInput(which, val) {
@@ -1862,7 +1865,7 @@
       if (weatherStrip) {
         if (weatherSnap) {
           weatherStrip.style.display = "block";
-          weatherStrip.textContent = "⛅ طقس الفحص: " + weatherSnap;
+          weatherStrip.textContent = "طقس الفحص: " + weatherSnap;
         } else {
           weatherStrip.style.display = "none";
         }
@@ -2088,7 +2091,7 @@
       };
     }
 
-    function renderChemResult(data, itemA, itemB, mixType, targetLabel, placementLabel) {
+    function renderChemResult(data, itemA, itemB, targetLabel, placementLabel) {
       var sec = byId("chemResultSection");
       var titleEl = byId("chemMixTitle");
       var subEl = byId("chemMixSub");
@@ -2114,10 +2117,10 @@
       var extraParts = [];
       if (targetLabel && targetLabel !== "تحديد تلقائي") extraParts.push("النوع/الجزء: " + targetLabel);
       if (placementLabel && placementLabel !== "تحديد تلقائي") extraParts.push("المكان: " + placementLabel);
-      var extraLine = extraParts.length ? " • " + extraParts.join(" • ") : "";
+      var extraLine = extraParts.length ? extraParts.join(" • ") : "تقييم عام للمادتين";
 
       if (titleEl) titleEl.textContent = itemA + " × " + itemB;
-      if (subEl) subEl.textContent = "نوع الخلط: " + mixType + extraLine;
+      if (subEl) subEl.textContent = extraLine;
       if (badgeEl) {
         badgeEl.textContent = compat;
         if (sev === "danger" || compat.indexOf("غير متوافق") !== -1) {
@@ -2161,7 +2164,8 @@
         "تقرير غصون — التفاعلات الكيميائية والخلط\n" +
         "إعداد وتنفيذ: م/ محمد خالد\n" +
         "-----------------------------\n" +
-        "الخلط: " + itemA + " + " + itemB + " (" + mixType + ")" + extraLine + "\n" +
+        "الخلط: " + itemA + " + " + itemB + "\n" +
+        "السياق: " + extraLine + "\n" +
         "التوافق: " + compat + "\n" +
         "المعادلة / الآلية: " + eqText + "\n" +
         (mechText ? "الشرح: " + mechText + "\n" : "") +
@@ -2177,6 +2181,11 @@
       var aInput = byId("chemItemA");
       var bInput = byId("chemItemB");
       var modeInput = byId("chemApplicationMode");
+      var targetSel = byId("chemTargetSelect");
+      var placementSel = byId("chemPlacementSelect");
+
+      if (targetSel) selectedChemTarget = targetSel.value || "تحديد تلقائي";
+      if (placementSel) selectedChemPlacement = placementSel.value || "تحديد تلقائي";
 
       var itemA = aInput ? aInput.value.trim() : "";
       var itemB = bInput ? bInput.value.trim() : "";
@@ -2189,7 +2198,7 @@
 
       var knownRule = checkKnownChemRule(itemA, itemB, selectedChemTarget, selectedChemPlacement);
       if (knownRule) {
-        renderChemResult(knownRule, itemA, itemB, selectedMixType, selectedChemTarget, selectedChemPlacement);
+        renderChemResult(knownRule, itemA, itemB, selectedChemTarget, selectedChemPlacement);
         return;
       }
 
@@ -2213,7 +2222,6 @@
 
       var promptText =
         "أنت مهندس زراعي وكيميائي متخصص في كيمياء الأسمدة والمبيدات وتوافق الخلطات الزراعية وتغذية النبات في مصر والشرق الأوسط.\n" +
-        "نوع الخلط: " + selectedMixType + "\n" +
         targetHint +
         placementHint +
         contextFocusHint +
@@ -2283,7 +2291,7 @@
             }
 
             var parsedChem = parseChemJson(combinedText, itemA, itemB);
-            renderChemResult(parsedChem, itemA, itemB, selectedMixType, selectedChemTarget, selectedChemPlacement);
+            renderChemResult(parsedChem, itemA, itemB, selectedChemTarget, selectedChemPlacement);
             setChemLoading(false);
           },
           function (err) {
@@ -2316,9 +2324,15 @@
       var b = byId("chemItemB");
       var m = byId("chemApplicationMode");
       var sec = byId("chemResultSection");
+      var targetSel = byId("chemTargetSelect");
+      var placementSel = byId("chemPlacementSelect");
       if (a) a.value = "";
       if (b) b.value = "";
       if (m) m.value = "";
+      if (targetSel) targetSel.value = "تحديد تلقائي";
+      if (placementSel) placementSel.value = "تحديد تلقائي";
+      selectedChemTarget = "تحديد تلقائي";
+      selectedChemPlacement = "تحديد تلقائي";
       if (sec) sec.style.display = "none";
       hideAlert();
     }
